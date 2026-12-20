@@ -50,12 +50,14 @@ const KamiPrompt = (() => {
         !topics.every(present) || !Array.isArray(notes)) throw new TypeError('Invalid reference context');
     const audit = [], matches = [], unique = new Set();
     for (const note of notes) {
+      if (!note || typeof note !== 'object') throw new TypeError('Each reference must be an object');
       const {id, source, scope, topic, text, recipients} = note;
       if (!validId(id) || unique.has(id)) throw new TypeError('Reference ids must be unique');
       unique.add(id);
       let reason;
       if (!['human', 'verified'].includes(source)) reason = 'source';
-      else if (!(scope === 'work' && note.work === work && note.version === version ||
+      else if (scope === 'work' && note.work === work && note.version !== version) reason = 'revision';
+      else if (!(scope === 'work' && note.work === work ||
                  scope === 'library' && note.work == null && note.version == null)) reason = 'scope';
       else if (!Array.isArray(recipients) || !recipients.includes(role)) reason = 'recipient';
       else if (!present(topic) || !topics.includes(topic)) reason = 'topic';
@@ -138,6 +140,9 @@ const KamiPrompt = (() => {
     const rejected = s.rejected.filter(id => id !== value);
     if (picking) adopted.push(value);
     if (action === 'reject') rejected.push(value);
+    // A repeated decision is not a new revision. Outstanding requests stay valid.
+    const same = (a, b) => a.length === b.length && a.every(id => b.includes(id));
+    if (same(adopted, s.adopted) && same(rejected, s.rejected)) return s;
     return revise(s, {adopted, rejected});
   }
   function request(s, role) {

@@ -37,7 +37,7 @@ Use distinct item IDs across required items and choices. An ID identifies one pr
 | `seal` | Record a snapshot in `state.sealed` and close pending requests. |
 | `reopen` | Start a new revision with the recorded choices. |
 
-Decisions and changed input advance the revision, clearing outstanding requests and proposals. A sealed state accepts only `reopen`. The demo's undo also advances the revision. An imported list can contain conflicting votes. Rejection takes precedence, and the first eligible choice in the original list wins a tie.
+Decisions and changed input advance the revision, clearing outstanding requests and proposals. Repeating a decision that changes nothing returns the same state, so the revision and outstanding requests stay as they are. A sealed state accepts only `reopen`. The demo's undo also advances the revision. An imported list can contain conflicting votes. Rejection takes precedence, and the first eligible choice in the original list wins a tie.
 
 ## Pass the smallest useful packet
 
@@ -57,6 +57,8 @@ The host may also attach notes to the state. A note is eligible only if all of t
 - Its text is nonblank and fits the reference budget.
 
 `kp.references(state, role, maxBytes)` returns `hints` and an `audit` of each inclusion or exclusion. The default budget of 384 UTF-8 bytes covers the compact JSON array of hints, including IDs and sources. It applies only to that array. Matching project notes rank ahead of library notes. Within each scope human notes come first, then original order breaks ties. Repeated text is skipped. A note that does not fit is skipped whole. With no eligible note, `project` omits `references`.
+
+Every decision advances the revision, so a `work` note approved for an earlier revision is left out until the host approves it again by storing the current revision on it. The audit reports these notes as `revision`. Notes from another project are reported as `scope`.
 
 Store the originating project, version, approval and role when a decision is made. Requiring the author to tag every request would add unnecessary work. Review old personal notes before making them reusable across projects.
 

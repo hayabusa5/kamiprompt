@@ -145,7 +145,30 @@ test('reference source, work, version, topic, recipient, and empty text are filt
   const result = kp.references(state({notes}), 'predict');
   assert.deepEqual(result.hints, [{id: 'good', source: 'human', text: '参考-good'}]);
   assert.deepEqual(result.audit.filter(x => x.id !== 'good').map(x => x.reason).sort(),
-    ['empty', 'recipient', 'scope', 'scope', 'source', 'topic'].sort());
+    ['empty', 'recipient', 'revision', 'scope', 'source', 'topic'].sort());
+  assert.equal(result.audit.find(x => x.id === 'old-version').reason, 'revision');
+  assert.equal(result.audit.find(x => x.id === 'other-work').reason, 'scope');
+});
+
+test('a decision leaves earlier work notes out and names the revision as the reason', () => {
+  let s = state({notes: [note('approved')]});
+  assert.deepEqual(kp.references(s, 'predict').hints.map(x => x.id), ['approved']);
+  s = kp.decide(s, 'adopt', 3);
+  assert.deepEqual(kp.references(s, 'predict'), {hints: [], audit: [{id: 'approved', reason: 'revision'}]});
+  // The host approves the note again for the current revision.
+  s = {...s, notes: s.notes.map(n => ({...n, version: s.version}))};
+  assert.deepEqual(kp.references(s, 'predict').hints.map(x => x.id), ['approved']);
+  assert.throws(() => kp.references({...s, notes: [null]}, 'predict'), /Each reference/);
+});
+
+test('repeating a decision keeps the revision and the outstanding request', () => {
+  let s = kp.decide(kp.decide(state(), 'adopt', 3), 'reject', 4);
+  const issued = kp.request(s, 'predict');
+  s = issued.state;
+  for (const [action, id] of [['adopt', 3], ['reject', 4], ['clear', 5]])
+    assert.equal(kp.decide(s, action, id), s);
+  assert.equal(kp.receive(s, issued.ticket, 'proposal').replies.predict, 'proposal');
+  assert.equal(kp.decide(s, 'clear', 4).version, s.version + 1);
 });
 
 test('library reference is accepted only with explicit library scope', () => {

@@ -1,0 +1,27 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - run: node examples/handoff.cjs
+      - name: Recount the recorded answers
+        run: |
+          for lang in "" "--en"; do
+            for series in "" "--references" "--matched"; do
+              node bench/run.mjs $lang $series --replay > /dev/null
+            done
+          done
