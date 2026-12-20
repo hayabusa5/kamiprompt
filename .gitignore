@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+output/
+.playwright-cli/
+*.olean
+*.ilean
+*.log
+.env
+.env.*

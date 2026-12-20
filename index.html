@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>KamiPrompt</title>
+  <link rel="icon" href="demo/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo/style.css">
+  <script defer src="src/kamiprompt.js"></script>
+  <script defer src="demo/art.js"></script>
+  <script defer src="demo/words.js"></script>
+  <script defer src="demo/records.js"></script>
+  <script defer src="demo/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar wrap">
+      <div class="brand"><img alt="" width="35" height="36" src="demo/mark.svg">KamiPrompt</div>
+      <nav>
+        <button type="button" data-page="edit" data-t="edit" aria-pressed="true"></button>
+        <button type="button" data-page="route" data-t="route" aria-pressed="false"></button>
+        <button type="button" data-page="math" data-t="math" aria-pressed="false"></button>
+      </nav>
+      <div class="language">
+        <button type="button" id="ja" lang="ja">日本語</button>
+        <button type="button" id="en" lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>KamiPrompt needs JavaScript. JavaScript を有効にしてください。</noscript>
+    <section id="edit">
+      <div class="mast">
+        <h1 data-t="heading"></h1>
+        <div class="actions">
+          <label class="scenario"><span class="sr" data-t="scene"></span><select id="scene"></select></label>
+          <button id="compose" class="outline" data-t="compose"></button>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="choices">
+          <figure id="art">
+            <canvas id="view" width="1800" height="780" role="img"></canvas>
+            <figcaption id="caption"></figcaption>
+          </figure>
+          <div id="pick" class="picks"></div>
+          <div class="tools"><p id="pickHint" class="muted"></p><button class="text" id="undo" data-t="undo"></button></div>
+        </div>
+        <article class="sheet" id="sheet">
+          <div class="row"><h2 data-t="brief"></h2><span id="stamp"></span></div>
+          <div class="goal" id="goal"></div>
+          <label for="input" class="kicker" data-t="original"></label>
+          <textarea id="input" rows="2" spellcheck="false" maxlength="500"></textarea>
+          <div class="parts">
+            <h3 class="kicker" data-t="required"></h3><ul id="required"></ul>
+            <h3 class="kicker" data-t="chosen"></h3><ul id="chosen"></ul>
+          </div>
+          <div class="buttons">
+            <button class="primary" id="confirm"></button>
+            <button class="outline" id="copy" data-t="copy"></button>
+          </div>
+          <button class="late" id="late" data-t="late"></button>
+          <p id="message" role="status"></p>
+          <textarea id="manual" rows="5" readonly hidden></textarea>
+        </article>
+      </div>
+      <div class="walk"><p data-t="mock"></p><button class="text" data-go="route" data-t="toRoute"></button></div>
+    </section>
+
+    <section id="route" hidden>
+      <div class="mast"><h1 data-t="recipientHeading"></h1></div>
+      <div class="grid">
+        <div class="sender">
+          <div id="roles" class="switch"></div>
+          <div class="row"><h2 id="roleTask"></h2><output id="weight"></output></div>
+          <div id="fields"></div>
+          <details>
+            <summary data-t="json"></summary>
+            <pre id="packet"></pre>
+          </details>
+        </div>
+        <aside class="sheet">
+          <h2 data-t="filterHeading"></h2>
+          <p class="muted" data-t="filterNote"></p>
+          <ul id="audit"></ul>
+          <div class="row comparison"><span data-t="allData"></span><b id="allBytes"></b></div>
+          <div class="row"><span data-t="roleData"></span><b id="roleBytes"></b></div>
+          <p class="muted" data-t="unit"></p>
+          <details>
+            <summary data-t="fullJson"></summary>
+            <pre id="allPacket"></pre>
+          </details>
+        </aside>
+      </div>
+      <details id="compare"><summary data-t="results"></summary>
+        <p class="muted" data-t="reading"></p>
+        <div class="row controls">
+          <label><span data-t="record"></span> <select id="example"></select></label>
+          <label><span data-t="baseline"></span> <select id="policy">
+            <option value="first" data-t="first"></option>
+            <option value="topic" data-t="topicOnly"></option>
+          </select></label>
+        </div>
+        <div id="findings" role="status"></div>
+        <p class="muted" id="missingPairs"></p>
+        <p id="wanted"></p>
+        <div class="grid" id="pairResults">
+          <div><h3 id="before"></h3><ul id="beforeNotes"></ul><p id="topic"></p><small id="beforeScore"></small></div>
+          <div><h3 data-t="scoped"></h3><ul id="afterNotes"></ul><p id="scoped"></p><small id="afterScore"></small></div>
+        </div>
+      </details>
+      <div class="walk"><button data-go="edit" class="text" data-t="back"></button><button data-go="math" class="text" data-t="toMath"></button></div>
+    </section>
+
+    <section id="math" hidden>
+      <div class="mast"><h1 data-t="mathHeading"></h1></div>
+      <div class="grid">
+        <div>
+          <div class="diagram">
+            <svg viewBox="0 0 440 280" aria-hidden="true">
+              <path d="M220 36 100 243.846 340 243.846Z" fill="none" stroke="currentColor" stroke-dasharray="4 5"/>
+              <polygon id="hull" points="" />
+              <g id="vertices"></g>
+            </svg>
+          </div>
+          <div class="switch mathRoles" id="sites"></div>
+          <p class="muted" data-t="pointHint"></p>
+        </div>
+        <aside class="sheet">
+          <h2 data-t="priceHeading"></h2>
+          <p data-t="priceNote"></p>
+          <div class="row"><label for="alphabet" data-t="alphabet"></label>
+            <select id="alphabet"><option>2</option><option>4</option><option>8</option><option>16</option><option>256</option></select>
+          </div>
+          <output id="cost" aria-live="polite"></output>
+          <p id="formula"></p>
+          <p class="muted" data-t="caution"></p>
+        </aside>
+      </div>
+      <div class="walk"><button data-go="route" class="text" data-t="backToRoute"></button><button class="text" data-go="edit" data-t="return"></button></div>
+    </section>
+  </main>
+  <footer class="wrap"><span data-t="local"></span><span data-t="session"></span></footer>
+  <dialog id="modal">
+    <form id="custom">
+      <h2 data-t="create"></h2>
+      <p class="muted" data-t="customNote"></p>
+      <label><span data-t="original"></span><textarea name="idea" rows="2" required maxlength="500"></textarea></label>
+      <label><span data-t="constraint"></span><input name="fixed" required maxlength="120"></label>
+      <label><span data-t="planA"></span><input name="a" required maxlength="100"></label>
+      <label><span data-t="planB"></span><input name="b" required maxlength="100"></label>
+      <p id="error" role="alert"></p>
+      <div class="buttons"><button class="primary" data-t="try" type="submit"></button><button id="cancel" class="outline" type="button" data-t="cancel"></button></div>
+    </form>
+  </dialog>
+</body>
+</html>
