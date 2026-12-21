@@ -1,0 +1,62 @@
+{
+  "vsCurrent": {
+    "current": {
+      "gains": 0,
+      "drops": 0,
+      "up": 0,
+      "down": 0,
+      "tied": 25,
+      "signP": 1,
+      "bothDelivered": 11,
+      "bothPassed": 2
+    },
+    "standard": {
+      "gains": 9,
+      "drops": 2,
+      "up": 9,
+      "down": 2,
+      "tied": 14,
+      "signP": 0.0654296875,
+      "bothDelivered": 14,
+      "bothPassed": 4
+    },
+    "rank4": {
+      "gains": 33,
+      "drops": 6,
+      "up": 15,
+      "down": 3,
+      "tied": 7,
+      "signP": 0.007537841796875,
+      "bothDelivered": 23,
+      "bothPassed": 10
+    },
+    "apple": {
+      "gains": 34,
+      "drops": 3,
+      "up": 16,
+      "down": 0,
+      "tied": 9,
+      "signP": 0.000030517578125,
+      "bothDelivered": 21,
+      "bothPassed": 10
+    },
+    "rank4Apple": {
+      "gains": 32,
+      "drops": 4,
+      "up": 16,
+      "down": 1,
+      "tied": 8,
+      "signP": 0.000274658203125,
+      "bothDelivered": 19,
+      "bothPassed": 10
+    }
+  },
+  "appleVsSearch": {
+    "gains": 10,
+    "drops": 6,
+    "up": 7,
+    "down": 4,
+    "tied": 14,
+    "signP": 0.548828125
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "plan.mjs": "81a66b1310faa175c7ac635fa73a98ff9c992303cf6e60e1189074f8174b4ff4",
+    "protocol-lock.json": "e2e6edc8301394ba88da4eb53b2c0cba1bc48f3bd8f77ac2bee36bee17add4d8",
+    "input.jsonl": "f755859ca9ec077d79bec35f6332a7a9d6b9855410dca41764be5b26ec007614",
+    "gold.jsonl": "20e55ec14a7637ad084986c2710dd68d8d5e1c20ed81d196c55e827eba76dbdf",
+    "blind-check.json": "1347d5b02709204d9d3de6c41c5ea5af0e55ccf11ef55f16ec889bb1b868e146"
+  },
+  "stream": "67c4e12faa418ed0585f82bfaeaba1c7c49cf0f0aba58a21b416393a88956316"
+}

@@ -1,0 +1,8 @@
+{
+  "bench/validation100/protocol.md": "a9984c161acdaf49e255ae247ba0112418ab1beae6b65c65a5840f14b0d419ab",
+  "bench/answers60/Respond.swift": "d8e447034a0a6ea7602356e9cf6deb3a36915a3fffccb8462f84530648541fe8",
+  "apple/VerifyMemo.swift": "7548f6307a836f504e7c229e011fd086b77cae6829c761b3b8bbbe46f8275408",
+  "src/kamiprompt.js": "ff7acb23d282ecb4054813993f060ec068fd902bd04ea9991fe192043c45724f",
+  "src/context.js": "b88cdb9ae20c97be966008dff52838a42219a663bad74fd84f2ca640612357ab",
+  "src/search.js": "94b978e6b49373c4b549f43fba65693126094a2b95927eb6be90f54e1a270546"
+}

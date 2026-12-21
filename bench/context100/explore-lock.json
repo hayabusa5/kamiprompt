@@ -1,0 +1,11 @@
+{
+  "files": {
+    "explore.mjs": "0b98d7d3930e01a909f7eb811dd126734076d75f9e9821d7fd71c31cc4b30222",
+    "exploratory.md": "dcc22c0bc87b0e5d8b232d25cc73c583c24722a2b75aad6171749d6328de26d8",
+    "observed.jsonl": "e60891928e920b9506b0cc3f5b8c974b0ab4a25f0205f2de5ed8cf997aa77901",
+    "Respond.swift": "ae684afeb1eacf1e50fe948671a493a10a866bb61ab9a8ded42711652beabccd",
+    "input.jsonl": "24858a775dc7af9607fc625910c3f806804bee698af2a3888f26d4a69e5df9ac",
+    "gold.jsonl": "0faa62f6b11a47eed8994db7a1394a0ffa23370278eb1686321fe780efad59dc"
+  },
+  "stream": "44206e940f45cb7444cd503e86ae585061205783a46eaaa8a37422f3ec2b1234"
+}

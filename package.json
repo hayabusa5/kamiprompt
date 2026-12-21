@@ -1,15 +1,32 @@
 {
   "name": "kamiprompt",
-  "version": "0.1.0",
-  "description": "A local experiment in preserving creative decisions across role-specific AI prompts.",
+  "version": "0.2.1",
+  "description": "Local context selection for AI applications with required decisions, reference budgets and an optional on-device judge.",
   "private": true,
   "type": "commonjs",
-  "main": "./src/kamiprompt.js",
-  "engines": {"node": ">=20"},
+  "main": "./src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "bench": "node bench/run.mjs",
     "replay": "node bench/run.mjs --replay",
-    "proofs": "node formal/check.mjs"
+    "proofs": "node formal/check.mjs && node formal/check-context.mjs",
+    "check:context": "node bench/verify-context.mjs",
+    "demo:context": "node examples/context.cjs"
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "bin",
+    "src",
+    "apple",
+    "examples",
+    "docs/CONTEXT.ja.md",
+    "docs/CONTEXT-100.ja.md",
+    "README.ja.md"
+  ],
+  "bin": {
+    "kamiprompt": "bin/kamiprompt.cjs"
   }
 }

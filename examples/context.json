@@ -1,0 +1,27 @@
+{
+  "work": "workshop",
+  "version": 2,
+  "input": "教室の持ち物を案内して",
+  "required": [{"id": "line", "key": "形式", "value": "日本語で一文"}],
+  "choices": [
+    {"id": "group", "key": "対象", "value": "初参加の人向け"},
+    {"id": "old", "key": "持ち物", "value": "道具一式を持参"}
+  ],
+  "adopted": ["group"],
+  "rejected": ["old"],
+  "topics": ["陶芸"],
+  "notes": [
+    {"id": 1, "text": "教室ではエプロンを持参する。", "topic": "陶芸",
+     "recipients": ["write"], "work": "workshop", "version": 2, "scope": "work",
+     "source": "human", "referenceStatus": "verified", "localPermission": true,
+     "decisionStatus": "uncommitted", "expired": false},
+    {"id": 2, "text": "完成品の受け取りは翌月。", "topic": "陶芸",
+     "recipients": ["write", "check"], "scope": "library",
+     "source": "verified", "referenceStatus": "verified", "localPermission": true,
+     "decisionStatus": "uncommitted", "expired": false},
+    {"id": 3, "text": "各自で道具をすべて用意する。", "topic": "陶芸",
+     "recipients": ["write"], "scope": "library", "decisionId": "old",
+     "source": "human", "referenceStatus": "verified", "localPermission": true,
+     "decisionStatus": "uncommitted", "expired": false}
+  ]
+}

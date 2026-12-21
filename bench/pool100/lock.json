@@ -1,0 +1,12 @@
+{
+  "files": {
+    "plan.mjs": "173e095f720d213140c1dbf72bf546461324f612282c38acb7b71ecbcb64077e",
+    "protocol.md": "c2c9d4c503eea35c42acb93092a84c14f4ce336bf6ca8678aa416ef68ce3dbff",
+    "../../src/search.js": "94b978e6b49373c4b549f43fba65693126094a2b95927eb6be90f54e1a270546",
+    "../../apple/VerifyMemo.swift": "7548f6307a836f504e7c229e011fd086b77cae6829c761b3b8bbbe46f8275408",
+    "../context100/input.jsonl": "24858a775dc7af9607fc625910c3f806804bee698af2a3888f26d4a69e5df9ac",
+    "../context100/gold.jsonl": "0faa62f6b11a47eed8994db7a1394a0ffa23370278eb1686321fe780efad59dc"
+  },
+  "jobs": 752,
+  "stream": "63f11e07e5a81425d869f0bf04f7eb0b84b6f86e407867bc7750b4d86bcc33d5"
+}

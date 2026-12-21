@@ -1,0 +1,141 @@
+{
+  "distinct": 37,
+  "agreement": 36,
+  "affected": 60,
+  "suites": {
+    "context100": {
+      "current": {
+        "primary": 90,
+        "masked": 90,
+        "affected": 1,
+        "changed": []
+      },
+      "filtered": {
+        "primary": 93,
+        "masked": 93,
+        "affected": 0,
+        "changed": []
+      },
+      "filteredLexical": {
+        "primary": 81,
+        "masked": 82,
+        "affected": 1,
+        "changed": [
+          "A04"
+        ]
+      },
+      "apple": {
+        "primary": 88,
+        "masked": 89,
+        "affected": 1,
+        "changed": [
+          "A04"
+        ]
+      },
+      "appleAll": {
+        "primary": 94,
+        "masked": 95,
+        "affected": 1,
+        "changed": [
+          "A04"
+        ]
+      },
+      "compact": {
+        "primary": 94,
+        "masked": 94,
+        "affected": 1,
+        "changed": []
+      },
+      "compactAppleAll": {
+        "primary": 94,
+        "masked": 94,
+        "affected": 1,
+        "changed": []
+      }
+    },
+    "answers60": {
+      "current": {
+        "primary": 47,
+        "masked": 47,
+        "affected": 4,
+        "changed": []
+      },
+      "compact": {
+        "primary": 43,
+        "masked": 43,
+        "affected": 2,
+        "changed": []
+      },
+      "appleAll": {
+        "primary": 50,
+        "masked": 50,
+        "affected": 3,
+        "changed": []
+      },
+      "compactAppleAll": {
+        "primary": 46,
+        "masked": 46,
+        "affected": 4,
+        "changed": []
+      }
+    },
+    "order60": {
+      "last": {
+        "primary": 37,
+        "masked": 37,
+        "affected": 4,
+        "changed": []
+      },
+      "repeat": {
+        "primary": 45,
+        "masked": 45,
+        "affected": 5,
+        "changed": []
+      },
+      "lastApple": {
+        "primary": 43,
+        "masked": 43,
+        "affected": 6,
+        "changed": []
+      },
+      "repeatApple": {
+        "primary": 44,
+        "masked": 44,
+        "affected": 7,
+        "changed": []
+      }
+    },
+    "validation100": {
+      "current": {
+        "primary": 44,
+        "masked": 44,
+        "affected": 4,
+        "changed": []
+      },
+      "standard": {
+        "primary": 51,
+        "masked": 51,
+        "affected": 3,
+        "changed": []
+      },
+      "rank4": {
+        "primary": 71,
+        "masked": 71,
+        "affected": 6,
+        "changed": []
+      },
+      "apple": {
+        "primary": 75,
+        "masked": 75,
+        "affected": 3,
+        "changed": []
+      },
+      "rank4Apple": {
+        "primary": 72,
+        "masked": 72,
+        "affected": 3,
+        "changed": []
+      }
+    }
+  }
+}

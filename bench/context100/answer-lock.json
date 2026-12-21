@@ -1,0 +1,11 @@
+{
+  "files": {
+    "Respond.swift": "ae684afeb1eacf1e50fe948671a493a10a866bb61ab9a8ded42711652beabccd",
+    "answer-protocol.md": "cd53201c8b72e5b71c914238d4049189c2547d2da9063a30dca00bb04d2e5391",
+    "observed.jsonl": "e60891928e920b9506b0cc3f5b8c974b0ab4a25f0205f2de5ed8cf997aa77901",
+    "records.mjs": "fd5a3500d04c3eefbfc1b670c7818d4543b5abeddacc5695041e2d2242a33f87",
+    "stages.mjs": "0611de866aa35eeb4f175666fbc98ce6e5eead492fc86b1873e8b637072d8746"
+  },
+  "answerStream": "a8140362abb2da952c3b91de6c77e63c5f78b9e448f14f997cdf4ba4aa66f9b9",
+  "counterStream": "8fadb6fe00150a4ba85f24868af3e64220432a2081faec237ea9cb464c304812"
+}

@@ -1,0 +1,11 @@
+{
+  "files": {
+    "input.jsonl": "24858a775dc7af9607fc625910c3f806804bee698af2a3888f26d4a69e5df9ac",
+    "gold.jsonl": "0faa62f6b11a47eed8994db7a1394a0ffa23370278eb1686321fe780efad59dc",
+    "plan.mjs": "5b5343a39b48673fa49c4a2338291fc2e7b3548fe33b3e48b51f984fbe1b9d41",
+    "protocol.md": "77a69ea8494c5d43a20664dde26b7001146482ad04e2167d311eadb36ba5bb0c",
+    "../../apple/VerifyMemo.swift": "7548f6307a836f504e7c229e011fd086b77cae6829c761b3b8bbbe46f8275408",
+    "../../src/kamiprompt.js": "ff7acb23d282ecb4054813993f060ec068fd902bd04ea9991fe192043c45724f"
+  },
+  "stream": "57f7516e4f1789e68870f454ced8574fe8aa85dc03f52c81b4de0a9374ce1122"
+}

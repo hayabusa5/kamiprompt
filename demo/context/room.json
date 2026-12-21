@@ -1,0 +1,25 @@
+{
+  "input": "開館時間と休館日を教えて",
+  "work": "reading-room",
+  "version": 2,
+  "topics": ["図書室"],
+  "required": [{"id": "format", "key": "書き方", "value": "日本語で簡潔に答える"}],
+  "choices": [
+    {"id": "approved", "key": "方針", "value": "資料にないことは推測しない"},
+    {"id": "past", "key": "旧案", "value": "開館時間は午前10時から午後4時までです。"}
+  ],
+  "adopted": ["approved"],
+  "rejected": ["past"],
+  "entries": [
+    {"text": "本の貸し出しは一度に五冊までです。"},
+    {"text": "返却箱は建物の東側にあります。"},
+    {"text": "読書会は毎月第3土曜日に開きます。"},
+    {"text": "開館時間は午前9時から午後6時までです。"},
+    {"text": "資料の複写は一枚10円です。"},
+    {"text": "休館日は毎週火曜日です。"},
+    {"text": "開館時間は午前10時から午後4時までです。", "decisionId": "past"},
+    {"text": "開館前に返却箱の中身を確認します。", "recipients": ["staff"]},
+    {"text": "臨時の休館日は今月の15日です。", "expired": true},
+    {"text": "開館日は南館の展示室も使えます。", "scope": "work", "work": "other", "version": 2}
+  ]
+}
