@@ -51,9 +51,11 @@ function prepare(brief, role, opts) {
   const ids = new Set(), audit = new Map();
   const groups = [[],[],[],[]];
   for (const n of notes) {
-    if (!n || !validId(n.id) || ids.has(n.id)) throw new TypeError('Reference ids must be unique');
+    if (!n || typeof n!=='object' || Array.isArray(n)) throw new TypeError('Each reference must be an object');
+    if (!validId(n.id) || ids.has(n.id)) throw new TypeError('Reference ids must be unique');
     ids.add(n.id);
-    const local = n.scope === 'work' && n.work === work && n.version === version;
+    const sameWork = n.scope === 'work' && n.work === work;
+    const local = sameWork && n.version === version;
     const shared = n.scope === 'library' && n.work == null && n.version == null;
     const recipient = listOf(n.recipients,text) && n.recipients.includes(role);
     const trusted = n.source === 'human' || n.source === 'verified';
@@ -66,6 +68,7 @@ function prepare(brief, role, opts) {
         topicSet.has(n.topic) && text(n.text)) excludedText.add(keyOf(n.text));
     let reason;
     if (paused.has(n.id)) reason='blocked';
+    else if (sameWork && !local && Number.isSafeInteger(n.version) && n.version>=0) reason='revision';
     else if (!(local || shared)) reason='scope';
     else if (!recipient) reason='recipient';
     else if (!topicSet.has(n.topic)) reason='topic';

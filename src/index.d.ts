@@ -48,6 +48,7 @@ declare namespace api {
     topics?: string[];
     notes?: MemoryNote[];
     blocked?: Id[];
+    /** Counter for changes to the memory store. Note eligibility uses work and version. */
     revision?: number;
     [key: string]: unknown;
   }
@@ -111,9 +112,15 @@ declare namespace api {
     text: string;
   }
 
+  /** revision means the work matches but a valid numeric version differs. */
+  type AuditReason = 'used' | 'source' | 'scope' | 'revision' | 'recipient' | 'topic'
+    | 'empty' | 'duplicate' | 'budget' | 'blocked' | 'unverified' | 'permission'
+    | 'expired' | 'rejected' | 'decision' | 'limit' | 'rank' | 'unmatched' | 'irrelevant'
+    | 'aborted' | 'tooManyCandidates' | 'timeout' | 'stale' | 'unavailable' | 'invalid' | 'ambiguous';
+
   interface ReferenceAudit {
     id: Id;
-    reason: string;
+    reason: AuditReason;
   }
 
   interface ReferenceSelection {
@@ -197,6 +204,7 @@ interface KamiPromptApi {
   readonly references: (state: api.Brief & {version:number}, role: api.Role, maxBytes?: number) => api.ReferenceSelection;
   readonly complete: (state: api.State) => api.Complete;
   readonly start: (data: api.StartInput) => api.State;
+  /** Use the current state returned by the API. Pass imported decisions through start() first. */
   readonly decide: (state: api.State, action: 'seal' | 'reopen' | 'input' | 'adopt' | 'reject' | 'clear', value?: string | api.Id) => api.State;
   readonly request: (state: api.State, role: api.Role) => api.RequestResult;
   readonly receive: (state: api.State, ticket: api.Ticket, text: string) => api.State;

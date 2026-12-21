@@ -145,7 +145,73 @@ test('reference source, work, version, topic, recipient, and empty text are filt
   const result = kp.references(state({notes}), 'predict');
   assert.deepEqual(result.hints, [{id: 'good', source: 'human', text: '参考-good'}]);
   assert.deepEqual(result.audit.filter(x => x.id !== 'good').map(x => x.reason).sort(),
-    ['empty', 'recipient', 'scope', 'scope', 'source', 'topic'].sort());
+    ['empty', 'recipient', 'revision', 'scope', 'source', 'topic'].sort());
+  assert.equal(result.audit.find(x => x.id === 'old-version').reason, 'revision');
+  assert.equal(result.audit.find(x => x.id === 'other-work').reason, 'scope');
+});
+
+test('a decision leaves earlier work notes out and names the revision as the reason', () => {
+  let s = state({notes: [note('approved')]});
+  assert.deepEqual(kp.references(s, 'predict').hints.map(x => x.id), ['approved']);
+  s = kp.decide(s, 'adopt', 3);
+  assert.deepEqual(kp.references(s, 'predict'), {hints: [], audit: [{id: 'approved', reason: 'revision'}]});
+  // The host approves the note again for the current revision.
+  s = {...s, notes: s.notes.map(n => ({...n, version: s.version}))};
+  assert.deepEqual(kp.references(s, 'predict').hints.map(x => x.id), ['approved']);
+  assert.throws(() => kp.references({...s, notes: [null]}, 'predict'), /Each reference/);
+});
+
+test('repeating a decision keeps the revision and the outstanding request', () => {
+  let s = kp.decide(kp.decide(state(), 'adopt', 3), 'reject', 4);
+  const issued = kp.request(s, 'predict');
+  s = issued.state;
+  for (const [action, id] of [['adopt', 3], ['reject', 4], ['clear', 5]])
+    assert.equal(kp.decide(s, action, id), s);
+  assert.equal(kp.receive(s, issued.ticket, 'proposal').replies.predict, 'proposal');
+  assert.equal(kp.decide(s, 'clear', 4).version, s.version + 1);
+});
+
+test('repeated decisions preserve order, replies and tickets for multiple choices and mixed ids', () => {
+  const choices = [0, '0', 2, 3, 4].map(id => ({id, key: id, value: String(id)}));
+  let s = state({required: [], choices, adopted: [0, 2], rejected: ['0', 3]});
+  const answered = kp.request(s, 'predict');
+  s = kp.receive(answered.state, answered.ticket, 'ready');
+  const pending = kp.request(s, 'explore');
+  s = pending.state;
+  for (const [action, id] of [['adopt', 0], ['adopt', 2], ['reject', '0'], ['clear', 4]]) {
+    const same = kp.decide(s, action, id);
+    assert.equal(same, s);
+    assert.deepEqual(same.adopted, [0, 2]);
+    assert.deepEqual(same.rejected, ['0', 3]);
+    assert.equal(same.replies.predict, 'ready');
+    assert.equal(same.pending.explore, pending.ticket);
+  }
+  const changed = kp.decide(s, 'reject', 0);
+  assert.deepEqual(changed.adopted, [2]);
+  assert.deepEqual(changed.rejected, ['0', 3, 0]);
+  assert.equal(changed.version, s.version + 1);
+  assert.deepEqual(changed.pending, {});
+  assert.deepEqual(changed.replies, {});
+  assert.equal(kp.receive(changed, pending.ticket, 'late'), changed);
+  assert.deepEqual(kp.decide(s, 'adopt', '0').adopted, [0, 2, '0']);
+});
+
+test('restoring conflicting decisions through start allows selecting another choice with the same key', () => {
+  const choices = [{id:'jp', key:'language', value:'日本語'}, {id:0, key:'language', value:'English'}];
+  const s = state({choices, adopted:[0, 'jp']});
+  assert.deepEqual(s.adopted, ['jp']);
+  const next = kp.decide(s, 'adopt', 0);
+  assert.deepEqual(next.adopted, [0]);
+  assert.equal(next.version, s.version + 1);
+  assert.equal(kp.decide(next, 'adopt', 0), next);
+});
+
+test('an unchanged decision needs no new counter value', () => {
+  const s = state({version: Number.MAX_SAFE_INTEGER, adopted: [3], rejected: [4]});
+  assert.equal(kp.decide(s, 'adopt', 3), s);
+  assert.equal(kp.decide(s, 'reject', 4), s);
+  assert.equal(kp.decide(s, 'clear', 5), s);
+  assert.throws(() => kp.decide(s, 'adopt', 4), RangeError);
 });
 
 test('library reference is accepted only with explicit library scope', () => {

@@ -4,8 +4,10 @@
 // and belongs in local storage; never use it as a downstream prompt.
 const validId = id => Number.isSafeInteger(id) || (typeof id==='string' && !!id.trim());
 function copyNote(note) {
+  if (!note || typeof note!=='object' || Array.isArray(note))
+    throw new TypeError('Each reference must be an object');
   const n=structuredClone(note);
-  if (!n || !validId(n.id) || typeof n.text!=='string' || !n.text.trim())
+  if (!validId(n.id) || typeof n.text!=='string' || !n.text.trim())
     throw new TypeError('Expected a note id and text');
   return n;
 }

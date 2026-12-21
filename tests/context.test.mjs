@@ -56,7 +56,7 @@ test('role projections expose only own fields and reviewed original text',()=>{
 test('host denies a note before any model call, even if the text asks to override it',async()=>{
   const denied=[
     [{source:'generated'},'unverified'],[{referenceStatus:null},'unverified'],
-    [{version:1},'scope'],[{work:'other'},'scope'],[{scope:'library'},'scope'],
+    [{version:1},'revision'],[{work:'other'},'scope'],[{scope:'library'},'scope'],
     [{scope:'other'},'scope'],[{recipients:'write'},'recipient'],[{recipients:['read']},'recipient'],
     [{recipients:[null,R]},'recipient'],[{topic:'通知書'},'topic'],[{text:' '},'empty'],
     [{localPermission:undefined},'permission'],[{localPermission:'true'},'permission'],
@@ -84,6 +84,53 @@ test('removed choice ids, rejected aliases, duplicates and denied copies cannot 
   assert.deepEqual(observed,['パネル','候補7']);
   assert.deepEqual(ids(result),[5,7]);
   assert.deepEqual(result.audit.map(a=>a.reason),['rejected','rejected','rejected','rejected','used','duplicate','used']);
+});
+
+test('all selectors distinguish a different numeric revision from an invalid scope',async()=>{
+  const role='explore';
+  const cases=[
+    [{version:0},'revision'],[{version:1},'revision'],[{version:3},'revision'],
+    [{version:'2'},'scope'],[{version:null},'scope'],[{version:undefined},'scope'],
+    [{version:-1},'scope'],[{version:1.2},'scope'],[{version:Number.MAX_SAFE_INTEGER+1},'scope'],
+    [{version:1,work:'other'},'scope'],[{version:1,scope:'library'},'scope'],
+    [{version:2},'used']
+  ];
+  const s=state(cases.map(([patch],id)=>note(id,{recipients:[role],...patch})));
+  const seen=[];
+  const plain=kp.references(s,role);
+  const packed=kp.packContext(s,role);
+  const judged=await kp.selectContext(()=>s,role,x=>{seen.push(x.memo);return true;});
+  for(const {audit} of [plain,packed,judged]){
+    const reasons=new Map(audit.map(x=>[x.id,x.reason]));
+    assert.deepEqual(cases.map((_,i)=>reasons.get(i)),cases.map(c=>c[1]));
+  }
+  assert.deepEqual(plain.hints,packed.packet.references);
+  assert.deepEqual(judged.packet,packed.packet);
+  assert.deepEqual(seen,[s.notes.at(-1).text]);
+
+  // Preserve each API's first exclusion when more than one rule applies.
+  const both=state([
+    note('untrusted',{version:1,source:'model',recipients:[role]}),
+    note('paused',{version:1,recipients:[role]})
+  ],{blocked:['paused']});
+  assert.deepEqual(kp.references(both,role).audit.map(a=>a.reason),['source','revision']);
+  const denied=kp.packContext(both,role);
+  assert.deepEqual(denied.audit.map(a=>a.reason),['revision','blocked']);
+  const check=await kp.selectContext(()=>both,role,x=>{seen.push(x.memo);return true;});
+  assert.deepEqual(check.audit,denied.audit);
+  assert.deepEqual(seen,[s.notes.at(-1).text]);
+});
+
+test('invalid memo shapes are rejected consistently before calling a judge',async()=>{
+  let calls=0;
+  for (const entry of [null,undefined,0,'',false,[],Object.assign([],{id:'x'})]){
+    const s=state([entry]);
+    const error={name:'TypeError',message:'Each reference must be an object'};
+    assert.throws(()=>kp.references(s,'predict'),error);
+    assert.throws(()=>kp.packContext(s,R),error);
+    await assert.rejects(kp.selectContext(()=>s,R,()=>{calls++;return true;}),error);
+  }
+  assert.equal(calls,0);
 });
 
 test('priority is scope then source then stable input order, no mutation',()=>{
@@ -245,6 +292,22 @@ test('expiry crossing and cancellation discard every answer',async()=>{
   const timeout=await kp.selectContext(read(s),R,(_, {signal})=>{sent=signal;return new Promise(()=>{});},{timeoutMs:25});
   assert.equal(timeout.reason,'timeout');
   assert(sent.aborted);
+});
+
+test('memory rejects non-object and array notes before storing or replacing a record',()=>{
+  const memory=kp.createMemory({notes:[note(1),note(2)],blocked:[1],revision:7});
+  const before=memory.snapshot();
+  const invalid=[Object.assign([],note(1)),Object.assign([],note(3)),[],null,undefined,0,'x',false];
+  for(const entry of invalid){
+    const error={name:'TypeError',message:'Each reference must be an object'};
+    assert.throws(()=>kp.createMemory({notes:[note(4),entry]}),error);
+    assert.throws(()=>memory.put(entry),error);
+    assert.deepEqual(memory.snapshot(),before);
+  }
+  const restored=kp.createMemory(JSON.parse(JSON.stringify(memory.snapshot())));
+  const after=kp.packContext({...state(),...restored.snapshot()},R);
+  assert.deepEqual(after.audit,[{id:1,reason:'blocked'},{id:2,reason:'used'}]);
+  assert.equal(restored.put(note(3)),8);
 });
 
 test('snapshots are isolated, reversible pauses differ from forgetting, ABA changes invalidate responses',async()=>{

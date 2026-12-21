@@ -16,13 +16,15 @@
   const say=text=>{$('message').textContent=text; $('manual').hidden=true};
   function sample(name) {
     const coast=name==='coast', a=coast?t.basics:t.valley;
-    return kp.start({work:coast?t.workCoast:t.workRail, goal:a[0], input:a[1],
+    const work=coast?t.workCoast:t.workRail;
+    return kp.start({work, goal:a[0], input:a[1],
       required:[{id:1,key:'format',value:a[2]},{id:2,key:'limit',value:a[3]}],
       choices:[{id:'blue',key:'subject',value:a[4]},{id:'red',key:'subject',value:a[5]},
         {id:'dawn',key:'light',value:a[6]},{id:'night',key:'light',value:a[7]}],
       adopted:[coast?'blue':'red','dawn'], rejected:[], vocabulary:[a[8]], questions:[a[9]], supplement:a[10],
       topics:['contrast'], notes:[
         {id:'margin',source:'verified',scope:'library',topic:'contrast',recipients:['explore'],text:a[11]},
+        {id:'earlier',source:'human',scope:'work',work,version:0,topic:'contrast',recipients:kp.roles,text:t.previousNote},
         {id:'other',source:'human',scope:'work',work:coast?t.workRail:t.workCoast,version:1,topic:'contrast',recipients:kp.roles,text:a[12]},
         {id:'guess',source:'model',scope:'library',topic:'contrast',recipients:kp.roles,text:a[13]}]});
   }

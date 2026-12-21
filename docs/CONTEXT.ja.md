@@ -1,4 +1,4 @@
-# KamiPrompt 0.2.1 の使い方
+# KamiPrompt 0.2.2 の使い方
 
 短い依頼、必須条件、採否、承認済みの参考メモを受け取り、担当ごとの入力を作る Node.js 20 以降向けのライブラリです。実行時の追加依存はありません。標準の処理はネットワークも生成モデルも使いません。回答の生成やモデルの再学習は呼び出し先の役割です。
 
@@ -17,7 +17,7 @@ node bin/kamiprompt.cjs --role check --explain < examples/context.json
 別のアプリに同梱するには、ソースのルートで `npm pack --ignore-scripts` を実行し、できた配布ファイルをアプリのフォルダへ移します。
 
 ```sh
-npm install --offline --ignore-scripts --no-audit --no-fund ./kamiprompt-0.2.1.tgz
+npm install --offline --ignore-scripts --no-audit --no-fund ./kamiprompt-0.2.2.tgz
 ```
 
 ```js
@@ -64,7 +64,7 @@ ES Modules では `import {packContext} from 'kamiprompt'` も使えます。型
 | 項目 | 有効な条件 |
 |---|---|
 | source、referenceStatus | human または verified、かつ審査状態 verified |
-| scope | work は work と version の両方が現在と同一。library は work と version を省略または null |
+| scope | work は work と version が現在と同一。版番号は0以上の安全な整数。library は work と version を省略または null |
 | recipients、topic | 担当名を含む文字列配列、かつ topics に完全一致する話題 |
 | localPermission、expired | 明示した true、false。期限 expiresAt を指定するなら UNIX ミリ秒で現在より後 |
 | decisionStatus、decisionId | 独立資料は uncommitted。選択肢に関連付ける場合は choices の id を指定。adopted は統合後の採用集合に含まれる decisionId が必須。却下された id と decisionId は除外 |
@@ -144,6 +144,14 @@ restored.forget('hours');
 `put(note)` は同一 id を置き換え、停止中のメモは停止のままです。更新や停止・再開で revision が変わるので、判定中に元へ戻しても変化を検知できます。主たる状態の更新でも版や連番を進めてください。永続化先はアプリが決めます。`forget` は現在のコレクションからだけ削除します。既存のバックアップ・保存ファイルや他のスナップショットには別の削除手順が必要です。
 
 ## 以前の版からの移行
+
+メモは1件ずつオブジェクトで渡します。0.2.2 では `createMemory` での読み込み、`put` での保存、メモの選別時に、`null`、数値や文字列などの値、配列を `TypeError` で拒否します。IDと本文を付けた配列も対象です。保存に失敗したときは既存のメモ、休止状態、更新番号を維持します。TypeScript の `ReferenceAudit.reason` は `string` から `AuditReason` 型に変わりました。独自の文字列を使っている場合は、定義された理由に置き換えてください。
+
+旧版の保存データに配列のメモが残っている場合は、元の記録を別に保管し、ID、本文、出典、適用範囲、利用許可、採否などを確認してから通常のオブジェクトに移して読み込みます。JSON に保存した配列では、`id` や `text` など名前付きの値が失われます。欠けた情報は推測で補わず、元の資料で確認してください。
+
+0.2.2 では `references`、`packContext`、`selectContext` がメモの適用範囲を検査したとき、同じ作品で有効な版番号が異なると `audit` の理由が `revision` になります。別作品や、版番号が欠けているか不正な作品用メモは `scope` です。以前の `scope` を集計するときは両方を含めます。どちらの場合もメモ本文は渡しません。`audit` の理由と、メモの更新を検知する数値 `revision` は別の項目です。複数の除外条件に当てはまる場合は最初の理由を記録します。従来どおり、旧 `references` では出典の不一致が、`packContext` と `selectContext` では一時停止が版の検査より先です。
+
+`decide` で採否を変えない操作は同じ状態を返し、待機中の依頼と返答が残ります。実際に版を変えた場合、メモの適用先を自動で新しい版に切り替えないでください。中身を確認して再承認します。
 
 1. 0.1 の `project(state, role, maxBytes)` で参考を渡す箇所を `packContext(state, role, {maxBytes}).packet` に置き換えます。旧APIでは空の依頼も許容していました。新APIには空でない依頼が必要です。
 2. 記録ごとに出典、利用許可、期限、採否を確認します。入力と確定した決定を保持し、信頼できないメモを除外したことを `audit` で検査します。

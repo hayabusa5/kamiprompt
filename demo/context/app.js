@@ -1,7 +1,7 @@
 // The document is standalone. User strings only enter text nodes.
 const $=id=>document.getElementById(id);
 const label={used:'採用',budget:'容量を超過',limit:'件数の上限',rank:'上位4件の外',
-  scope:'対象外',recipient:'担当外',topic:'話題が違う',duplicate:'重複',expired:'期限切れ',
+  scope:'対象外',revision:'別の版',recipient:'担当外',topic:'話題が違う',duplicate:'重複',expired:'期限切れ',
   blocked:'休止中',unmatched:'語句が不一致',rejected:'却下済み'};
 const element=(tag,text,cls)=>{
   const el=document.createElement(tag);

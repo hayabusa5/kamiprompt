@@ -1,8 +1,12 @@
-# KamiPrompt 0.2.1
+# KamiPrompt 0.2.2
 
 [使い方と入力項目](docs/CONTEXT.ja.md) · [端末内の判定を使う](apple/README.ja.md) · [比較結果](docs/CONTEXT-100.ja.md) · [English](README.md)
 
 短い依頼に、本人が決めた条件と担当に必要な参考メモを添えるライブラリです。Node.js 20 以降で動作し、外部パッケージや API キーは不要です。
+
+**0.2.2 の変更**　採用・却下・解除を繰り返しても判断が変わらなければ、版、待機中の依頼、受け取った返答を保ちます。`references`、`packContext`、`selectContext` の監査で、同じ作品の有効な版番号が異なる場合の理由が `scope` から `revision` に変わりました。以前の `scope` を集計するコードでは両方を確認してください。正しい形式のメモの採否は変わりません。
+
+メモは1件ずつオブジェクトで渡してください。`createMemory` での読み込み、`put` での保存、メモの選別（旧 `references` と `project` を含む）では、`null`、数値や文字列などの値、配列は `TypeError` になります。配列にIDを付けても使えません。TypeScript の `ReferenceAudit.reason` は `string` から `AuditReason` 型に変わりました。独自の文字列を代入している場合は定義済みの理由を使ってください。
 
 **以前の版から使う方へ**　参考メモの選別には `packContext` または `selectContext` を使います。旧版の `project` と `references` は互換用で、追加の許可やメモの却下を検査しません。0.2.1 では、明示却下した文が休止・期限切れ後に別のメモから戻る問題を修正しました。採用済みのメモは確定した選択肢に結び付けてください。[移行の手順](docs/CONTEXT.ja.md#以前の版からの移行)
 
@@ -23,7 +27,7 @@ node examples/search.cjs '開館時間と休館日'
 ソースのルートで `npm pack --ignore-scripts` を実行し、できたファイルをアプリのフォルダに移してインストールします。npm レジストリへの公開は行っていません。
 
 ```sh
-npm install --offline --no-audit --no-fund --ignore-scripts ./kamiprompt-0.2.1.tgz
+npm install --offline --no-audit --no-fund --ignore-scripts ./kamiprompt-0.2.2.tgz
 ```
 
 ```js

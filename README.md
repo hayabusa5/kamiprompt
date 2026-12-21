@@ -1,10 +1,14 @@
-# KamiPrompt 0.2.1
+# KamiPrompt 0.2.2
 
 [日本語](README.ja.md) · [Context guide in Japanese](docs/CONTEXT.ja.md) · [Evaluation in Japanese](docs/CONTEXT-100.ja.md)
 
 Prepare local, role-specific AI requests with fixed decisions and a separate budget for references. Requires Node.js 20 or later. No runtime dependencies, account or inference service is needed for the default path.
 
-Run `npm pack --ignore-scripts` in the source tree, then copy the archive to your project and install with `npm install --offline --no-audit --no-fund --ignore-scripts ./kamiprompt-0.2.1.tgz`. This project distributes source through GitHub. Registry publishing is disabled. ES modules and CommonJS are supported.
+**Changes in 0.2.2** — Repeating an unchanged decision preserves its revision, pending requests and replies. When a note has a valid but different version for the same work, `references`, `packContext` and `selectContext` now report `revision` in the audit. Check both `scope` and `revision` if your code previously counted all scope exclusions. Eligibility is unchanged for valid notes.
+
+Supply each note as an object. `createMemory`, `put` and all selectors, including the legacy `references` and `project` paths, reject `null`, primitives and arrays with a `TypeError`, even when an array carries an ID. The TypeScript type of `ReferenceAudit.reason` changed from `string` to `AuditReason`. Use a supported reason when constructing audit entries.
+
+Run `npm pack --ignore-scripts` in the source tree, then copy the archive to your project and install with `npm install --offline --no-audit --no-fund --ignore-scripts ./kamiprompt-0.2.2.tgz`. This project distributes source through GitHub. Registry publishing is disabled. ES modules and CommonJS are supported.
 
 **Upgrading from 0.1** — Use `packContext` or `selectContext` for reference selection. The legacy `project` and `references` APIs lack the new permission and note rejection checks. Explicitly review each note before migration. Version 0.2.1 blocks in-scope copies of a rejected note even when the original is paused or expired. A note marked `adopted` must have a `decisionId` in the final adopted set. For independent material use `uncommitted`. Supply plain data with own enumerable fields to the state reader.
 

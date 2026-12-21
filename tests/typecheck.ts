@@ -17,6 +17,11 @@ state = kp.decide(state, 'seal');
 const finished = kp.complete(state);
 const projected = kp.project(state, 'explore');
 const selected = kp.references(state, 'explore');
+const otherVersion: kp.AuditReason = 'revision';
+const reason: kp.AuditReason | undefined = selected.audit[0]?.reason;
+// @ts-expect-error unknown audit labels must not be silently accepted
+const typo: kp.AuditReason = 'revison';
+void [otherVersion, reason, typo];
 kp.packContext(state, 'write');
 kp.selectContext(() => state, 'write', () => true);
 

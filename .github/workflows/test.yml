@@ -1,0 +1,56 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm test
+      - run: npm run check:context
+      - run: node examples/handoff.cjs
+      - run: node examples/context.cjs
+      - name: Recount the recorded answers
+        run: |
+          for lang in "" "--en"; do
+            for series in "" "--references" "--matched"; do
+              node bench/run.mjs ${lang:+"$lang"} ${series:+"$series"} --replay > /dev/null
+            done
+          done
+      - name: Check TypeScript declarations
+        if: matrix.node == 24
+        run: |
+          archive="$RUNNER_TEMP/typescript-5.9.3.tgz"
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' --output "$archive" \
+            https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz
+          echo "8e5d6f6733c38a72ebf5e52ddc9feded5e8580d130f508ef04f772b33f4a7d00c3e357d0ac2d98e2f290762694a454f86d795bd511e12e9a7cc2d9ba3394e04b  $archive" | sha512sum --check -
+          mkdir "$RUNNER_TEMP/typescript"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/typescript" --strip-components=1
+          node "$RUNNER_TEMP/typescript/bin/tsc" --strict --noEmit \
+            --target ES2022 --module Node16 --moduleResolution Node16 tests/typecheck.ts
+      - name: Check Lean proofs and JavaScript agreement
+        if: matrix.node == 24
+        run: |
+          archive="$RUNNER_TEMP/lean-4.37.1-linux.tar.zst"
+          curl --fail --location --retry 3 --proto '=https' --output "$archive" \
+            https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux.tar.zst
+          echo "dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1  $archive" | sha256sum --check -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          export LEAN="$RUNNER_TEMP/lean-4.37.1-linux/bin/lean"
+          "$LEAN" --version
+          npm run proofs

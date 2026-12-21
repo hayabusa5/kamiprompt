@@ -42,7 +42,7 @@ test('out-of-scope and unapproved items cannot affect relevance or reach the jud
   const result=await selectContext(()=>s,'write',x=>{seen.push(x);return true;},{searchLimit:1});
   assert.deepEqual(seen,[{request:s.input,memo:'資料は2冊。'}]);
   assert.deepEqual(ids(result),[6]);
-  assert.deepEqual(result.audit.map(x=>x.reason),['topic','permission','rejected','scope','recipient','used','expired']);
+  assert.deepEqual(result.audit.map(x=>x.reason),['topic','permission','rejected','revision','recipient','used','expired']);
 });
 
 test('ranking never changes the precedence of valid work, source, or stable ties',()=>{

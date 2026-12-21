@@ -50,13 +50,18 @@ const KamiPrompt = (() => {
         !topics.every(present) || !Array.isArray(notes)) throw new TypeError('Invalid reference context');
     const audit = [], matches = [], unique = new Set();
     for (const note of notes) {
+      if (!note || typeof note !== 'object' || Array.isArray(note))
+        throw new TypeError('Each reference must be an object');
       const {id, source, scope, topic, text, recipients} = note;
       if (!validId(id) || unique.has(id)) throw new TypeError('Reference ids must be unique');
       unique.add(id);
+      const sameWork = scope === 'work' && note.work === work;
+      const shared = scope === 'library' && note.work == null && note.version == null;
       let reason;
       if (!['human', 'verified'].includes(source)) reason = 'source';
-      else if (!(scope === 'work' && note.work === work && note.version === version ||
-                 scope === 'library' && note.work == null && note.version == null)) reason = 'scope';
+      else if (sameWork && note.version !== version)
+        reason = Number.isSafeInteger(note.version) && note.version >= 0 ? 'revision' : 'scope';
+      else if (!sameWork && !shared) reason = 'scope';
       else if (!Array.isArray(recipients) || !recipients.includes(role)) reason = 'recipient';
       else if (!present(topic) || !topics.includes(topic)) reason = 'topic';
       else if (!present(text)) reason = 'empty';
@@ -124,7 +129,11 @@ const KamiPrompt = (() => {
   function revise(s, patch) {
     return {...s, ...patch, version:next(s.version), pending:{}, replies:{}, sealed:null};
   }
-  // Host commands. Never pass model output to this function as an event.
+  /**
+   * Apply a host command to the current state returned by this API.
+   * Normalize imported decisions with start() before calling decide().
+   * Never pass model output to this function as an event.
+   */
   function decide(s, action, value) {
     if (s.sealed) return action === 'reopen' ? revise(s, {}) : s;
     if (action === 'seal') return {...s, sealed:complete(s), pending:{}, replies:{}};
@@ -133,7 +142,12 @@ const KamiPrompt = (() => {
     if (!target || !['adopt','reject','clear'].includes(action)) return s;
     const picking = action === 'adopt';
     if (picking && s.required.some(x => x.key === target.key)) return s;
-    const sameKey = new Set(s.choices.filter(c => c.key === target.key).map(c => c.id));
+    // start() normalizes decisions. A repeat leaves the order, replies and
+    // outstanding tickets intact without comparing whole sets pairwise.
+    const chosen = s.adopted.includes(value), declined = s.rejected.includes(value);
+    if ((picking && chosen) || (action === 'reject' && declined) ||
+        (action === 'clear' && !chosen && !declined)) return s;
+    const sameKey = picking && new Set(s.choices.filter(c => c.key === target.key).map(c => c.id));
     const adopted = s.adopted.filter(id => id !== value && !(picking && sameKey.has(id)));
     const rejected = s.rejected.filter(id => id !== value);
     if (picking) adopted.push(value);
