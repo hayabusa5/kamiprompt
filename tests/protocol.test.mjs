@@ -196,6 +196,16 @@ test('repeated decisions preserve order, replies and tickets for multiple choice
   assert.deepEqual(kp.decide(s, 'adopt', '0').adopted, [0, 2, '0']);
 });
 
+test('restoring conflicting decisions through start allows selecting another choice with the same key', () => {
+  const choices = [{id:'jp', key:'language', value:'日本語'}, {id:0, key:'language', value:'English'}];
+  const s = state({choices, adopted:[0, 'jp']});
+  assert.deepEqual(s.adopted, ['jp']);
+  const next = kp.decide(s, 'adopt', 0);
+  assert.deepEqual(next.adopted, [0]);
+  assert.equal(next.version, s.version + 1);
+  assert.equal(kp.decide(next, 'adopt', 0), next);
+});
+
 test('an unchanged decision needs no new counter value', () => {
   const s = state({version: Number.MAX_SAFE_INTEGER, adopted: [3], rejected: [4]});
   assert.equal(kp.decide(s, 'adopt', 3), s);

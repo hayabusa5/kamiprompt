@@ -34,10 +34,14 @@ jobs:
           done
       - name: Check TypeScript declarations
         if: matrix.node == 24
-        env:
-          npm_config_ignore_scripts: 'true'
         run: |
-          npm exec --yes --package=typescript@5.9.3 -- tsc --strict --noEmit \
+          archive="$RUNNER_TEMP/typescript-5.9.3.tgz"
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' --output "$archive" \
+            https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz
+          echo "8e5d6f6733c38a72ebf5e52ddc9feded5e8580d130f508ef04f772b33f4a7d00c3e357d0ac2d98e2f290762694a454f86d795bd511e12e9a7cc2d9ba3394e04b  $archive" | sha512sum --check -
+          mkdir "$RUNNER_TEMP/typescript"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/typescript" --strip-components=1
+          node "$RUNNER_TEMP/typescript/bin/tsc" --strict --noEmit \
             --target ES2022 --module Node16 --moduleResolution Node16 tests/typecheck.ts
       - name: Check Lean proofs and JavaScript agreement
         if: matrix.node == 24

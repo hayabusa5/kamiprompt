@@ -28,6 +28,8 @@ console.log(kp.project(state, 'explore'))
 
 Use distinct item IDs across required items and choices. An ID identifies one proposal. A key groups mutually exclusive proposals. Two requirements with the same key are rejected at input. Text is preserved verbatim. Use `start` to validate and normalize imported decisions. The lower-level `integrate` function also accepts integer values for comparison with Lean.
 
+Pass the latest state returned by `start`, `decide`, `request(...).state` or `receive` to `decide`. Use `start` once when restoring saved decisions. Editing the decision arrays directly can leave two choices selected for the same key. Calling `start` on every action discards pending requests and replies.
+
 | Human action | Effect |
 | --- | --- |
 | `adopt` | Replace a previous choice with the same key. Required keys are protected. |
@@ -59,6 +61,8 @@ The host may also attach notes to the state. A note is eligible only if all of t
 `kp.references(state, role, maxBytes)` returns `hints` and an `audit` of each inclusion or exclusion. The default budget of 384 UTF-8 bytes covers the compact JSON array of hints, including IDs and sources. It applies only to that array. Matching project notes rank ahead of library notes. Within each scope human notes come first, then original order breaks ties. Repeated text is skipped. A note that does not fit is skipped whole. With no eligible note, `project` omits `references`.
 
 When the revision changes, a `work` note approved for the previous revision no longer applies. The audit reports `revision` for the same project with a valid earlier or later version. A version must be a nonnegative safe integer. Notes from another project and project notes with missing or invalid versions receive `scope`. To reuse a note, review its contents for the current revision and update its `version` after approval.
+
+The audit records the first exclusion that applies. The legacy `references` function checks the source before the version. In `packContext` and `selectContext`, a paused note gets `blocked` before the version is checked. These checks retain their existing order.
 
 Store the originating project, version, approval and role when a decision is made. Requiring the author to tag every request would add unnecessary work. Review old personal notes before making them reusable across projects.
 

@@ -129,7 +129,11 @@ const KamiPrompt = (() => {
   function revise(s, patch) {
     return {...s, ...patch, version:next(s.version), pending:{}, replies:{}, sealed:null};
   }
-  // Host commands. Never pass model output to this function as an event.
+  /**
+   * Apply a host command to the current state returned by this API.
+   * Normalize imported decisions with start() before calling decide().
+   * Never pass model output to this function as an event.
+   */
   function decide(s, action, value) {
     if (s.sealed) return action === 'reopen' ? revise(s, {}) : s;
     if (action === 'seal') return {...s, sealed:complete(s), pending:{}, replies:{}};

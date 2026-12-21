@@ -4,13 +4,33 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {build} from '../demo/context/build.mjs';
 import {room} from '../demo/context/room.js';
-import {packContext} from '../src/index.js';
+import {packContext, references} from '../src/index.js';
 
 const read=name=>readFileSync(new URL('../demo/context/'+name,import.meta.url),'utf8');
 const page=build();
 const app=read('app.js');
 const data=JSON.parse(read('room.json'));
 const brief=room(data);
+
+test('the handoff demo labels every reference exclusion in Japanese and English',()=>{
+  const source=readFileSync(new URL('../demo/words.js',import.meta.url),'utf8');
+  const words=runInNewContext(source+'\nwords',{}, {timeout:1000});
+  for (const [lang,revision,scope] of [['ja','別の版','別の作品'],['en','Different revision','Other project']]){
+    const t=words[lang], work=t.workCoast;
+    const base={work,version:1,scope:'work',source:'human',recipients:['explore'],topic:'contrast'};
+    const notes=[
+      {text:t.previousNote,version:0},{work:t.workRail},{source:'model'},
+      {recipients:[]},{topic:'other'},{text:' '},{},{},{text:'x'.repeat(500)}
+    ].map((patch,id)=>({...base,id,text:t.basics[11],...patch}));
+    const result=references({work,version:1,topics:['contrast'],notes},'explore');
+    assert.deepEqual(result.hints.map(h=>h.id),[6]);
+    const reasons=result.audit.filter(a=>a.reason!=='used').map(a=>a.reason);
+    assert.deepEqual(reasons,['revision','scope','source','recipient','topic','empty','duplicate','budget']);
+    for(const key of [...reasons,'previousNote'])assert(t[key]?.trim(),lang+' '+key);
+    assert.equal(t.revision,revision);
+    assert.equal(t.scope,scope);
+  }
+});
 
 test('the standalone example embeds the sources without loading an external page or model',()=>{
   assert.equal(page,build());
