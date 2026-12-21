@@ -294,6 +294,22 @@ test('expiry crossing and cancellation discard every answer',async()=>{
   assert(sent.aborted);
 });
 
+test('memory rejects non-object and array notes before storing or replacing a record',()=>{
+  const memory=kp.createMemory({notes:[note(1),note(2)],blocked:[1],revision:7});
+  const before=memory.snapshot();
+  const invalid=[Object.assign([],note(1)),Object.assign([],note(3)),[],null,undefined,0,'x',false];
+  for(const entry of invalid){
+    const error={name:'TypeError',message:'Each reference must be an object'};
+    assert.throws(()=>kp.createMemory({notes:[note(4),entry]}),error);
+    assert.throws(()=>memory.put(entry),error);
+    assert.deepEqual(memory.snapshot(),before);
+  }
+  const restored=kp.createMemory(JSON.parse(JSON.stringify(memory.snapshot())));
+  const after=kp.packContext({...state(),...restored.snapshot()},R);
+  assert.deepEqual(after.audit,[{id:1,reason:'blocked'},{id:2,reason:'used'}]);
+  assert.equal(restored.put(note(3)),8);
+});
+
 test('snapshots are isolated, reversible pauses differ from forgetting, ABA changes invalidate responses',async()=>{
   const memory=kp.createMemory({notes:[note(1)]});
   const current=()=>({...state(),...memory.snapshot()});

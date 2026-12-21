@@ -6,7 +6,7 @@ Prepare local, role-specific AI requests with fixed decisions and a separate bud
 
 **Changes in 0.2.2** — Repeating an unchanged decision preserves its revision, pending requests and replies. When a note has a valid but different version for the same work, `references`, `packContext` and `selectContext` now report `revision` in the audit. Check both `scope` and `revision` if your code previously counted all scope exclusions. Eligibility is unchanged for valid notes.
 
-Supply each note as an object. All selectors, including the legacy `references` and `project` paths, reject `null`, primitives and arrays with a `TypeError`, even when an array carries an ID. The TypeScript type of `ReferenceAudit.reason` changed from `string` to `AuditReason`. Use a supported reason when constructing audit entries.
+Supply each note as an object. `createMemory`, `put` and all selectors, including the legacy `references` and `project` paths, reject `null`, primitives and arrays with a `TypeError`, even when an array carries an ID. The TypeScript type of `ReferenceAudit.reason` changed from `string` to `AuditReason`. Use a supported reason when constructing audit entries.
 
 Run `npm pack --ignore-scripts` in the source tree, then copy the archive to your project and install with `npm install --offline --no-audit --no-fund --ignore-scripts ./kamiprompt-0.2.2.tgz`. This project distributes source through GitHub. Registry publishing is disabled. ES modules and CommonJS are supported.
 
