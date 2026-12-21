@@ -1,0 +1,20 @@
+{
+  "files": {
+    "input.jsonl": "88490a11f4157537a1c10bdbaa1be2e51d13370675cb26cfb87af3f2b337027f",
+    "independent.json": "9c3c8cabaed15a5384dc23feb66a51de1d3d1ef10782db7bcadbeda12f1837e8",
+    "PROTOCOL.ja.md": "d42c7e8711be9eb4642ab1958a03dbe924fbe68038c5cfe4db18f07f28643d6b",
+    "plan.mjs": "27a2ba2bb9b396096b6fbd99f25a944df3154ec5b4ca6ff3dd38dfbf41598fe5",
+    "score.mjs": "eabb25dd71def6ce442b3d064dc73a8e9247fc98b4b4b6865c1b762a43aefa07",
+    "../v1/blind.mjs": "f3db54be2087be36ccc16df7530d883109a520b62875bbb2359204815be48b10",
+    "../v1/grade.mjs": "0a1d5f09bac4a016eeb55b1467e40cfc20eacc71a3dd6a3c2b4fde386f7795ab",
+    "../v1/score.mjs": "540c2fef656f1fa654d7c232ce846cef01f245f230e96b0bebf4a69e596a899d",
+    "../v1/run.mjs": "aec55719a19be18e3274e1bb0793e8f3608ca8229bc17e219905ffa256ef472a",
+    "../../src/sources.js": "4da7d93d8372695847191dd81c5bfe7634b401b8ab3246955e017f0e87667c88",
+    "../../src/citations.js": "af95ca7f160b2f2f7c3f596274b149db22c4d901fe49836308aaff1941d929ca",
+    "../../src/context.js": "8c87814d76d39b706fb6c7f95e784cbe1f3dee722e4684215f905e702c7a9712",
+    "../../src/budget.js": "b2abb6d1d8c0c25c699d031499e4137fb84c792fc533f6f0c2da505a2cc6e10b"
+  },
+  "swift": "1335c72e52a565213935aa198cac528fb9a19cca5f4db6f6e364d234b35b6cd8",
+  "meters": "08dacc22291fd4c7c5ed929d338188edea01c4f2f6206799b2cd2da253174493",
+  "n": 1520
+}

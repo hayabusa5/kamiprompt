@@ -1,7 +1,7 @@
 {
   "name": "kamiprompt",
-  "version": "0.2.2",
-  "description": "Local context selection for AI applications with required decisions, reference budgets and an optional on-device judge.",
+  "version": "1.0.0",
+  "description": "Prepare role-specific AI prompts with fixed decisions, measured input budgets, local retrieval and optional on-device review.",
   "private": true,
   "type": "commonjs",
   "main": "./src/index.js",
@@ -14,6 +14,10 @@
     "replay": "node bench/run.mjs --replay",
     "proofs": "node formal/check.mjs && node formal/check-context.mjs",
     "check:context": "node bench/verify-context.mjs",
+    "check:package": "node tools/check-package.mjs",
+    "check:v1": "node bench/v1/verify.mjs && node bench/order100/verify.mjs && node bench/citations100/verify.mjs && node bench/groups100/verify.mjs && node bench/alternatives100/verify.mjs && node bench/source-check.mjs && node bench/compatibility.mjs",
+    "demo:sources": "node examples/sources.cjs",
+    "demo:budget": "node examples/budget.cjs",
     "demo:context": "node examples/context.cjs"
   },
   "types": "./src/index.d.ts",
@@ -21,9 +25,14 @@
     "bin",
     "src",
     "apple",
+    "claude-code",
     "examples",
     "docs/CONTEXT.ja.md",
     "docs/CONTEXT-100.ja.md",
+    "docs/MEMORY.ja.md",
+    "docs/API.md",
+    "docs/V1.ja.md",
+    "docs/DESIGN.ja.md",
     "README.ja.md"
   ],
   "bin": {

@@ -60,4 +60,58 @@ function shortlist(request,candidates,audit,limit) {
   }
   return result;
 }
-module.exports={shortlist};
+// Query coverage is an opt-in alternative to ranking every note separately.
+// Keep whole words for whitespace-delimited text. In Japanese, script changes
+// give us approximate boundaries without a morphological dictionary.
+function* pieces(text) {
+  const parts=/\p{Script=Han}+|[\p{Script=Katakana}ー]+|\p{Script=Hiragana}+|\p{N}+|(?:(?![\p{Script=Han}\p{Script=Katakana}\p{Script=Hiragana}ー])[\p{L}\p{M}])+/gu;
+  for(const [s] of text.normalize('NFKC').toLowerCase().matchAll(parts)) {
+    const kana=/^\p{Script=Hiragana}/u.test(s);
+    if(!kana && !/^[\p{Script=Han}\p{Script=Katakana}ー]/u.test(s)) {
+      yield [s,1]; continue;
+    }
+    const chars=Array.from(s);
+    if(kana && chars.length<3) continue;
+    if(chars.length===1) yield [s,1];
+    for(let i=1;i<chars.length;i++) {
+      yield [chars[i-1]+chars[i],kana?0.5:1];
+      if(i>1) yield [chars[i-2]+chars[i-1]+chars[i],kana?0.5:1];
+    }
+  }
+}
+
+function coverage(request,candidates,audit,limit) {
+  const query=new Map(pieces(request)), df=new Map(), groups=new Map();
+  for(const candidate of candidates) {
+    const hits=new Set();
+    for(const [term] of pieces(candidate.hint.text)) if(query.has(term)) hits.add(term);
+    if(!hits.size) {audit.set(candidate.hint.id,'unmatched');continue;}
+    for(const term of hits) df.set(term,(df.get(term)??0)+1);
+    if(!groups.has(candidate.priority))groups.set(candidate.priority,[]);
+    groups.get(candidate.priority).push({candidate,hits});
+  }
+  const weights=new Map();
+  for(const [term,n] of df) weights.set(term,query.get(term)/Math.sqrt(n));
+  const result=[];
+  // prepare() already groups in precedence order. Ties stay in input order.
+  for(const group of groups.values()) {
+    while(result.length<limit && weights.size) {
+      let best=0, winner;
+      for(const row of group) {
+        if(row.picked)continue;
+        let gain=0;
+        for(const term of row.hits) gain+=weights.get(term)??0;
+        if(gain>best){best=gain;winner=row;}
+      }
+      // Require at least the weight of one new, unique content term.
+      if(best<1)break;
+      result.push(winner.candidate);
+      winner.picked=true;
+      for(const term of winner.hits) weights.delete(term);
+    }
+    for(const row of group) if(!row.picked)
+      audit.set(row.candidate.hint.id,result.length>=limit?'rank':'weak');
+  }
+  return result;
+}
+module.exports={shortlist,coverage};

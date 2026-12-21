@@ -1,0 +1,15 @@
+{
+  "files": {
+    "design.json": "23ec140587502ef288ab0ab3dda9d5ba2641d7c6f083724911976a09dea80ce9",
+    "counts.jsonl": "dc35d8938c15bbcb0e0bb88446198736951fd8fb08250505bf35d7b945f45bab",
+    "block-0.jsonl": "15f5d537f4a7051f62f6dc5323e6cbc0431d5f7a67245de5ee5a2882cc17f325",
+    "block-1.jsonl": "0efef3e7c43e013948012cacb8772ee7030662dc438d8928e8833b1f4d27e8df",
+    "block-2.jsonl": "c52803777c7c5268ce6f20e3c501c7748f6fe1b7f72fc26d496a9b3f53a98f25",
+    "block-3.jsonl": "1aa25e8aa9e857c5c9a7438245f5bfc50d2a4c52e96a61052dc941af4d3b132f",
+    "reader-a.json": "6345744ffa735f78af4fbc034786a1c989851d74fe4abc156f7f0e210ffb2c7d",
+    "reader-b.json": "be2c803a1a6e79014268aedb251019da2685dbc782b8c3213a0e2ad8b8064755",
+    "adjudication.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "ratings.jsonl": "e151c3f067f62d8099d42c04ef7828df460d0c64501fb097a85e1825b7f3beb0",
+    "summary.json": "a72c6becc9c4011167f3734dd5fa61d31dee78acbec610724a82c333e48bfd66"
+  }
+}

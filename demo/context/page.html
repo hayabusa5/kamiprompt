@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="data:,">
-<title>図書室の案内で試す ｜ KamiPrompt 0.2</title>
+<title>図書室の案内で試す ｜ KamiPrompt 1.0</title>
 <style>/* style */</style>
 </head>
 <body>
 <main>
-  <header><b>KamiPrompt <span>／ 0.2</span></b><span class="offline">端末内の見本</span></header>
+  <header><b>KamiPrompt <span>／ 1.0</span></b><span class="offline">端末内の見本</span></header>
   <h1>どのメモを、AIに渡すか</h1>
-  <p class="lead">図書室への質問を変えると、選ばれるメモが入れ替わります。この画面で使うのは文字検索だけです。入力を外部に送信せず、AIの回答も生成しません。</p>
+  <p class="lead">質問を変えたり、入力の上限を下げたりして、図書室の案内に残る情報を比べられます。すべてこのページ内で処理し、外部への送信やAIの回答生成は行いません。</p>
   <div class="layout">
     <section class="left">
       <h2 class="eyebrow"><span>01</span> 依頼を変える</h2>
@@ -26,26 +26,36 @@
       </div>
       <div class="settings">
         <label>担当<select id="role"><option value="guide">来館者への案内</option><option value="staff">職員の作業</option></select></label>
-        <label>探し方<select id="search"><option value="rank">文字検索で上位4件</option><option value="all">登録順</option></select></label>
+        <label>探し方<select id="search"><option value="rank">文字検索で上位4件</option><option value="coverage">別の語を補う検索</option><option value="all">登録順</option></select></label>
+      </div>
+      <div class="budget">
+        <label for="inputBytes">入力全体の上限</label>
+        <output id="ceiling" for="inputBytes"></output>
+        <input id="inputBytes" type="range" min="0" max="1024" step="1" value="512">
       </div>
       <div class="budget">
         <label for="bytes">参考メモの上限</label>
         <output id="amount" for="bytes"></output>
         <input id="bytes" type="range" min="0" max="1024" step="16" value="384">
       </div>
-      <p class="hint">上限をゼロにしても、必須条件と採用済みの方針は残ります。容量には番号や記号も含みます。</p>
+      <label class="compact"><input id="compact" type="checkbox"> 重複する依頼や管理項目を省く</label>
+      <p class="hint">参考メモの上限をゼロにすると、依頼と確定事項だけが残ります。それも入りきらない場合は入力を作りません。</p>
     </section>
     <section class="right">
       <h2 class="eyebrow"><span>02</span> AIに渡す内容</h2>
       <p class="goal" id="goal"></p>
       <div class="fixed" id="fixed"></div>
+      <div class="usage" aria-live="polite">
+        <div class="meter-label"><b id="status"></b><span id="capacity"></span></div>
+        <div class="stack" aria-hidden="true"><i id="baseBar"></i><i id="extraBar"></i></div>
+        <div id="breakdown"></div>
+      </div>
       <div class="meter-label" aria-live="polite"><b id="count"></b><span id="size"></span></div>
       <div class="track"><i id="meter"></i></div>
       <div id="used"></div>
       <p id="alert" hidden></p>
       <details id="details">
         <summary>実際の入力を表示</summary>
-        <label class="compact"><input id="compact" type="checkbox"> 重複する依頼や管理項目を省く</label>
         <pre id="json" tabindex="0"></pre>
         <div class="copyline"><small id="total"></small><button id="copy" type="button">入力をコピー</button></div>
         <small role="status" id="message"></small>
@@ -59,7 +69,28 @@
     <p id="change" role="status"></p>
     <div id="all"></div>
   </section>
-  <footer>架空の資料を使う見本です。文字が一致しても目的が違うことがあります。Appleの関連性判定はこのページでは使いません。</footer>
+  <section class="reference" id="sources">
+    <div class="title"><h2 class="eyebrow"><span>04</span> 二つの答えが必要なとき</h2><button id="again" type="button" class="reset">例を戻す</button></div>
+    <p class="hint">別の例で、イベントの受付時刻と会場を案内します。アプリが各資料の項目を知っている場合、両方を満たす組み合わせのうち、一番短い入力を選べます。</p>
+    <div class="layout">
+      <div class="source-list">
+        <fieldset><legend>使用できる資料</legend><div id="catalog"></div></fieldset>
+        <div class="meter-label"><label for="cap">全体の上限</label><output id="capLabel" for="cap"></output></div>
+        <input type="range" id="cap" min="90" max="400" step="1" value="250">
+        <p class="hint">資料3を外した後、上限を280バイトに上げてみてください。うち12バイトを予備に取ります。</p>
+      </div>
+      <div class="right">
+        <p id="event" class="goal"></p>
+        <div id="choice" role="status">
+          <b id="choiceState"></b>
+          <p id="why"></p>
+        </div>
+        <div id="meters"></div>
+        <details id="wire"><summary>この組み合わせの入力</summary><pre tabindex="0" id="wireJson"></pre></details>
+      </div>
+    </div>
+  </section>
+  <footer>架空の資料を使う見本です。文字が一致しても目的が違うことがあります。Appleの関連性判定はこのページでは使いません。最後の例はライブラリで全設定を計算して収録しました。</footer>
 </main>
 <script>/* script */</script>
 </body>

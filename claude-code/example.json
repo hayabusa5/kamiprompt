@@ -1,0 +1,73 @@
+{
+  "shareWithClaude": true,
+  "work": "demo",
+  "input": "星空観察会の受付時刻と会場を案内して",
+  "required": [
+    {
+      "id": "form",
+      "key": "形式",
+      "value": "日本語で一文。句点は末尾の一つだけ。時刻は24時間表記。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "fixed",
+      "key": "開始",
+      "value": "文頭は「ご案内　」とし、そのまま案内を続ける。"
+    }
+  ],
+  "adopted": [
+    "fixed"
+  ],
+  "topics": [
+    "催し"
+  ],
+  "notes": [
+    {
+      "id": 1,
+      "text": "星空観察会の受付は18時40分、会場は白樺ホールです。",
+      "topic": "催し",
+      "scope": "library",
+      "source": "human",
+      "recipients": [
+        "claude"
+      ],
+      "referenceStatus": "verified",
+      "decisionStatus": "uncommitted",
+      "localPermission": true,
+      "shareWithClaude": true,
+      "expired": false
+    },
+    {
+      "id": 2,
+      "text": "星空観察会の受付は17時30分、会場は月見広場です。",
+      "topic": "催し",
+      "scope": "library",
+      "source": "human",
+      "recipients": [
+        "claude"
+      ],
+      "referenceStatus": "verified",
+      "decisionStatus": "rejected",
+      "localPermission": true,
+      "shareWithClaude": true,
+      "expired": false
+    },
+    {
+      "id": 3,
+      "text": "星空観察会の受付は19時10分、会場は夕凪公園です。",
+      "topic": "催し",
+      "scope": "library",
+      "source": "human",
+      "recipients": [
+        "claude"
+      ],
+      "referenceStatus": "verified",
+      "decisionStatus": "uncommitted",
+      "localPermission": true,
+      "shareWithClaude": false,
+      "expired": false
+    }
+  ],
+  "inputBytes": 768
+}

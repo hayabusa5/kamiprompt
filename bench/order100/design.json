@@ -1,0 +1,22 @@
+{
+  "sources": {
+    "input.jsonl": "b1f5c2e78990ffc7487aefe0e045dfff0d3a8280ffc63cd1f71b7b5344cdd13f",
+    "plan.mjs": "5face42349004a3e7a2d7a4f4bd1aa35335b8a6950b6479d1e753ecbbe563ec1",
+    "PROTOCOL.ja.md": "f3b85f72dc7c756ce4e51f18564c24c4fd218c4e63534ac8303d16e308dee8b3",
+    "../v1/score.mjs": "540c2fef656f1fa654d7c232ce846cef01f245f230e96b0bebf4a69e596a899d",
+    "../v1/run.mjs": "aec55719a19be18e3274e1bb0793e8f3608ca8229bc17e219905ffa256ef472a",
+    "../v1/blind.mjs": "f3db54be2087be36ccc16df7530d883109a520b62875bbb2359204815be48b10",
+    "../v1/grade.mjs": "0a1d5f09bac4a016eeb55b1467e40cfc20eacc71a3dd6a3c2b4fde386f7795ab",
+    "score.mjs": "a3fc8a399c8ba5ffee6b3139ffaf7444f45d85ef8a44aa8284559a5be036b2b5"
+  },
+  "swift": {
+    "evidence": "d8e447034a0a6ea7602356e9cf6deb3a36915a3fffccb8462f84530648541fe8",
+    "text": "1335c72e52a565213935aa198cac528fb9a19cca5f4db6f6e364d234b35b6cd8"
+  },
+  "blocks": [
+    "db3068eacc217a85e16a2df5d2426675c62277a6287280a096c173d0a77ceba4",
+    "db3068eacc217a85e16a2df5d2426675c62277a6287280a096c173d0a77ceba4",
+    "c565b88dcd1aaecdd5b8e8c9fa3eeb167a71609417f64c6fd51387262fb1c4f3",
+    "c565b88dcd1aaecdd5b8e8c9fa3eeb167a71609417f64c6fd51387262fb1c4f3"
+  ]
+}

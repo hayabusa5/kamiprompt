@@ -30,6 +30,8 @@ declare namespace api {
     decisionStatus?: string;
     /** Refers to a choice, never to a required item. */
     decisionId?: Id | null;
+    /** Host-defined key of a single-valued fact. Requires conflictPolicy: 'omit'. */
+    factKey?: Id | null;
     [key: string]: unknown;
   }
 
@@ -116,6 +118,7 @@ declare namespace api {
   type AuditReason = 'used' | 'source' | 'scope' | 'revision' | 'recipient' | 'topic'
     | 'empty' | 'duplicate' | 'budget' | 'blocked' | 'unverified' | 'permission'
     | 'expired' | 'rejected' | 'decision' | 'limit' | 'rank' | 'unmatched' | 'irrelevant'
+    | 'inputBudget' | 'weak' | 'conflict'
     | 'aborted' | 'tooManyCandidates' | 'timeout' | 'stale' | 'unavailable' | 'invalid' | 'ambiguous';
 
   interface ReferenceAudit {
@@ -137,19 +140,75 @@ declare namespace api {
     audit: ReferenceAudit[];
   }
 
-  interface PackOptions {
+  type SearchOptions =
+    | {searchMode?: undefined; searchLimit?: number}
+    | {searchMode: 'bm25' | 'coverage'; searchLimit: number};
+  type PackOptions = SearchOptions & {
     maxBytes?: number;
     maxItems?: number;
-    searchLimit?: number;
+    conflictPolicy?: 'omit';
     clock?: () => number;
-  }
+  };
 
-  interface SelectOptions extends PackOptions {
+  type SelectOptions = PackOptions & {
     maxCandidates?: number;
     mode?: 'unique' | 'all';
     timeoutMs?: number;
     signal?: AbortSignal;
+  };
+
+  type InputBudget = { limit: number; reserve?: number | undefined } & (
+    | {unit: 'bytes'; countTokens?: undefined}
+    | {unit: 'tokens'; countTokens: (prompt: string) => number}
+  );
+
+  type PlanOptions = PackOptions & {
+    budget: InputBudget;
+    /** The default is compact. The result contains one measured string. */
+    format?: 'compact' | 'packet';
+  };
+  type SelectPlanOptions = PlanOptions & SelectOptions;
+
+  interface BaseUsage {
+    unit: 'bytes' | 'tokens';
+    limit: number;
+    reserve: number;
+    base: number;
   }
+  type PlanResult = Pick<PackResult,'judged'|'audit'|'referenceBytes'> & (
+    | {ok: true; reason: PackResult['reason']; prompt: string;
+       usage: BaseUsage & {used: number; remaining: number}}
+    | {ok: false; reason: 'requiredTooLarge'; usage: BaseUsage & {shortfall: number}}
+  );
+
+  /** ID membership only. A valid citation need not support the answer. */
+  type CheckedAnswer =
+    | {status: 'cited'; text: string; evidence: Id[]}
+    | {status: 'abstain'}
+    | {status: 'invalid'; reason: 'answer' | 'unknown' | 'duplicate'};
+  type CitationResult = CheckedAnswer | {status: 'invalid'; reason: 'plan'};
+
+  /** All groups must be covered. An empty outer list returns invalid at runtime. */
+  type SourceGroups = readonly (readonly Id[])[];
+  interface MissingSources {status: 'missing'; missing: number[]}
+  interface ReadySources {
+    readonly status: 'ready';
+    readonly prompt: string;
+    readonly check: (answer: unknown) => CheckedAnswer | MissingSources;
+  }
+  type SourcePlan = ReadySources
+    | MissingSources
+    | {status: 'invalid'; reason: 'plan' | 'groups'};
+  type SourceOptions = Pick<PlanOptions,'clock'|'conflictPolicy'|'maxItems'|'maxBytes'|'format'|'budget'> &
+    {searchLimit?: never; searchMode?: never};
+  type SourceSelection =
+    | (ReadySources & {readonly usage: BaseUsage & {used: number; remaining: number};
+       readonly sourceIds: Id[]; readonly referenceBytes: number})
+    | (MissingSources & {unknownIds: Id[]})
+    | {status: 'invalid'; reason: 'groups'}
+    | {status: 'blocked'; reason: 'tooManyCandidates' | 'stale'}
+    | {status: 'blocked'; reason: 'noFit'; unknownIds?: Id[]}
+    | {status: 'blocked'; reason: 'requiredTooLarge'; usage: BaseUsage & {shortfall: number}};
 
   interface JudgeInput {
     request: string;
@@ -170,9 +229,15 @@ declare namespace api {
     blocked: Id[];
   }
 
+  type MemoryChange =
+    | {op: 'put'; note: MemoryNote}
+    | {op: 'pause' | 'resume' | 'forget'; id: Id};
   interface Memory {
     readonly size: number;
     readonly revision: number;
+    /** Non-empty batch. A stale revision returns applied:false. At the current
+     * revision invalid operations throw, even where a single method returns false. */
+    apply(expectedRevision: number, changes: readonly MemoryChange[]): {applied: boolean; revision: number};
     snapshot(): MemorySnapshot;
     put(note: MemoryNote): number;
     pause(id: Id): boolean;
@@ -210,9 +275,14 @@ interface KamiPromptApi {
   readonly receive: (state: api.State, ticket: api.Ticket, text: string) => api.State;
   readonly price: (points: [number, number][], alphabet: number) => number;
   readonly packContext: (brief: api.Brief, role: string, options?: api.PackOptions) => api.PackResult;
+  readonly planContext: (brief: api.Brief, role: string, options: api.PlanOptions) => api.PlanResult;
+  readonly selectPlan: (readState: api.ReadState, role: string, judge: api.Judge, options: api.SelectPlanOptions) => Promise<api.PlanResult>;
   readonly selectContext: (readState: api.ReadState, role: string, judge: api.Judge, options?: api.SelectOptions) => Promise<api.PackResult>;
   readonly createAppleJudge: (options: api.AppleJudgeOptions) => api.AppleJudge;
   readonly createMemory: (options?: api.MemoryOptions) => api.Memory;
+  readonly checkCitations: (plan: api.PlanResult, answer: unknown) => api.CitationResult;
+  readonly requireSources: (plan: api.PlanResult, groups: api.SourceGroups) => api.SourcePlan;
+  readonly planSources: (brief: api.Brief, role: string, groups: api.SourceGroups, options: api.SourceOptions) => api.SourceSelection;
 }
 
 declare const api: KamiPromptApi;

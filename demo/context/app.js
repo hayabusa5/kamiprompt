@@ -1,6 +1,7 @@
 // The document is standalone. User strings only enter text nodes.
 const $=id=>document.getElementById(id);
 const label={used:'採用',budget:'容量を超過',limit:'件数の上限',rank:'上位4件の外',
+  weak:'新しい一致が少ない',conflict:'内容が競合',inputBudget:'入力全体の上限',
   scope:'対象外',revision:'別の版',recipient:'担当外',topic:'話題が違う',duplicate:'重複',expired:'期限切れ',
   blocked:'休止中',unmatched:'語句が不一致',rejected:'却下済み'};
 const element=(tag,text,cls)=>{
@@ -18,6 +19,7 @@ function reset(){
   $('role').value='guide';
   $('search').value='rank';
   $('bytes').value=384;
+  $('inputBytes').value=512;
   $('compact').checked=false;
   $('new').value='';
   $('details').open=false;
@@ -63,10 +65,12 @@ function render(message=''){
   const input=$('request').value.trim();
   const snapshot=memory.snapshot();
   const maxBytes=Number($('bytes').value);
-  const ranked=$('search').value==='rank';
-  const result=input?packContext({...base,input,...snapshot},$('role').value,{
-    maxBytes,...(ranked?{searchLimit:4}:{})
+  const limit=Number($('inputBytes').value), mode=$('search').value;
+  const result=input?planContext({...base,input,...snapshot},$('role').value,{
+    budget:{unit:'bytes',limit},format:$('compact').checked?'compact':'packet',maxBytes,
+    ...(mode==='all'?{}:{searchLimit:4,searchMode:mode==='rank'?'bm25':'coverage'})
   }):null;
+  $('ceiling').textContent=limit+' バイト';
   $('amount').textContent=maxBytes+' バイト';
   $('add').disabled=!$('new').value.trim();
   $('fixed').replaceChildren();
@@ -75,11 +79,22 @@ function render(message=''){
   $('message').textContent='';
   $('change').textContent=message;
   $('alert').hidden=true;
-  $('copy').disabled=!result;
-  const packet=result?.packet;
+  $('copy').disabled=!result?.ok;
+  const output=result?.ok?result.prompt:'';
+  const packet=output?JSON.parse(output):null;
+  const u=result?.usage;
+  const over=result?.ok===false;
+  $('status').textContent=!result?'入力待ち':over?'入力を作れません':'入力全体';
+  $('capacity').textContent=!result?'':over?u.shortfall+' バイト不足':u.used+' / '+limit+' バイト';
+  $('breakdown').textContent=!result?'':over?'依頼と確定事項だけで '+u.base+' バイト必要です。':
+    '必須部分 '+u.base+(u.used>u.base?'　メモ配列 '+result.referenceBytes+' ＋ 欄名など 14':'')+'　残り '+u.remaining+' バイト';
+  const pct=value=>limit?Math.min(value*100/limit,100)+'%':over?'100%':'0%';
+  $('baseBar').style.width=pct(u?.base??0);
+  $('baseBar').parentElement.classList.toggle('over',over);
+  $('extraBar').style.width=result?.ok?pct(u.used-u.base):'0%';
   if(packet) {
-    for(const entry of packet.required)putText('必須',entry);
-    for(const entry of packet.selected)putText('採用済み',entry);
+    for(const entry of packet.required??[])putText('必須',entry);
+    for(const entry of packet.selected??[])putText('採用済み',entry);
   }
   const refs=packet?.references??[];
   $('count').textContent='参考メモ '+refs.length+' 件';
@@ -91,14 +106,17 @@ function render(message=''){
     row.append(element('span','メモ '+n.id),element('p',n.text));
     $('used').append(row);
   }
-  if(result&&!refs.length)$('used').append(element('p',maxBytes?'条件に合い、上限に収まるメモはありません。':'上限がゼロなので、参考メモは渡しません。','hint'));
+  if(over){
+    $('alert').textContent='確定事項を削らずに止めました。'+($('compact').checked?'全体の上限を広げてください。':'全体の上限を広げるか、依頼の重複や管理項目を省いてください。');
+    $('alert').hidden=false;
+  }
+  if(result?.ok&&!refs.length)$('used').append(element('p',maxBytes?'条件に合い、上限に収まるメモはありません。':'上限がゼロなので、参考メモは渡しません。','hint'));
   if(input==='雨具の貸し出しはあるか'&&refs.some(n=>n.id===1)){
     $('alert').textContent='質問は雨具ですが、「貸し出し」で本の案内も一致しました。文字検索の弱点です。下のメモ1を休止して、渡す内容の違いを見てください。';
     $('alert').hidden=false;
   }
-  const output=result?($('compact').checked?result.prompt:JSON.stringify(packet)):'';
   $('json').textContent=output;
-  $('total').textContent='入力全体 '+new TextEncoder().encode(output).length+' バイト';
+  $('total').textContent=output?'入力全体 '+u.used+' バイト':'コピーできる入力はありません';
   showLibrary(snapshot,result?.audit??[]);
 }
 function add(){
@@ -117,7 +135,7 @@ for(const button of document.querySelectorAll('[data-question]'))button.addEvent
   $('request').value=button.dataset.question;
   render();
 });
-for(const id of ['request','role','bytes','search','compact'])$(id).addEventListener('input',()=>render());
+for(const id of ['request','role','bytes','inputBytes','search','compact'])$(id).addEventListener('input',()=>render());
 $('copy').addEventListener('click',async()=>{
   const text=$('json').textContent;
   if(!text)return;
@@ -135,3 +153,52 @@ $('copy').addEventListener('click',async()=>{
   }
 });
 reset();
+
+const inputs=sources.catalog.map(({text},i)=>{
+  const row=element('label',''),box=document.createElement('input');
+  box.type='checkbox';
+  row.append(box,element('b','資料'+(i+1)),element('span',text));
+  $('catalog').append(row);
+  box.addEventListener('change',showSources);
+  return box;
+});
+$('event').textContent=sources.request.input;
+function showSources(){
+  const mask=inputs.reduce((n,el,i)=>n+(el.checked?1<<i:0),0),cap=Number($('cap').value);
+  const chosen=sources.cases[mask].filter(r=>r.limit<=cap).at(-1);
+  const ready=chosen.status==='ready';
+  $('capLabel').value=cap+' バイト';
+  $('choiceState').className=ready?'':'hold';
+  $('choiceState').textContent=ready?'両方の出典がそろいました':'入力を保留しました';
+  $('wire').hidden=!ready;
+  $('wireJson').textContent=chosen.prompt??'';
+  const display=ids=>'資料'+ids.map(id=>1+sources.catalog.findIndex(c=>c.id===id)).join('＋');
+  const items=['受付時刻','会場'];
+  $('why').textContent=ready?display(chosen.ids)+'を採用。入力は'+chosen.used+'バイトで、予備を除き'+(cap-12-chosen.used)+'バイト残ります。':
+    chosen.reason==='requiredTooLarge'?'依頼と必須条件だけで上限を超えます。':
+    chosen.status==='missing'?chosen.missing.map(i=>items[i]).join('と')+'の出典がありません。':
+      '上限内に二つの答えがそろわないため、送信を止めます。';
+  $('meters').replaceChildren();
+  for(const option of [4,3]){
+    const candidate=sources.cases[option].at(-1);
+    const best=ready&&chosen.ids.join()===candidate.ids.join();
+    const status=(mask&option)!==option?'使用不可':candidate.used+12>cap?'上限超過':best?'採用':'予算内';
+    const row=element('div','',best?'source-cost best':'source-cost');
+    const label=element('div','','meter-label'),track=element('div','','track');
+    const bar=element('i','');
+    bar.style.width=(candidate.used/400*100)+'%';
+    track.append(bar);
+    label.append(element('span',display(candidate.ids)+' ・ '+status),element('span',candidate.used+' バイト'));
+    row.append(label,track);
+    $('meters').append(row);
+  }
+}
+function resetSources(){
+  for(const box of inputs)box.checked=true;
+  $('cap').value='250';
+  $('wire').open=false;
+  showSources();
+}
+$('cap').addEventListener('input',showSources);
+$('again').addEventListener('click',resetSources);
+resetSources();

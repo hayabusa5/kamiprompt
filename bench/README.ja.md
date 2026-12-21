@@ -2,6 +2,64 @@
 
 配布用 tgz ではなくソース一式を使います。以下はすべてパッケージのルートで実行します。集計や HTML の生成には Node.js 20 以降があれば十分です。応答の再生成は必要ありません。
 
+## 1.0で追加した比較
+
+```sh
+npm run check:v1
+node bench/v1/report.mjs > comparison.html
+```
+
+1つ目は5研究の設計・設問・実際の入力と計数・応答・個別採点・集計を照合します。2つ目は再検査した上で、検索、順序、引用検査、出典要件、費用の最小化に使った別々の100問を比較できるオフラインページを作ります。入力欄に記録を貼り付けずに使えます。集計は [比較結果](../docs/V1.ja.md)、事前の計画は [検索](v1/PROTOCOL.ja.md)、[順序](order100/PROTOCOL.ja.md)、[引用](citations100/PROTOCOL.ja.md)、[出典要件](groups100/PROTOCOL.ja.md)、[費用の最小化](alternatives100/PROTOCOL.ja.md) にあります。開発用100問と英語の検索100問は検査対象に含み、ページでは評価用の日本語だけを表示します。
+
+各フォルダで `design.json` は設計時、`recordings.json` は収録後の記録です。各研究の `original/` には修正前の設問や、設計時のプログラムの控えもあります。本文の採点は事前に記録した判定を再生します。AI採点を再実行する処理はありません。ハッシュは入力や記録の食い違いの検出に使います。作成者や測定環境の認証には使えません。
+
+### 端末で同じ入力を再生成する場合
+
+次は任意です。対応する Mac でソースのルートから実行します。時間と電力を使います。新しい作業先を使い、過去の結果を変更しません。下の生成では古い個別判定の記録から復元した同じ入力を使います。新しく計測した判定と、以前の判定で作った入力を組み合わせて成績を報告しないでください。
+
+```sh
+set -e
+set -o pipefail
+out=$(mktemp -d)
+echo "$out"
+xcrun swiftc apple/VerifyMemo.swift -o "$out/vote"
+for field in evidence text; do
+  node bench/order100/plan.mjs "$field" > "$out/$field.swift"
+  xcrun swiftc "$out/$field.swift" -o "$out/$field"
+done
+for s in dev holdout; do
+  node bench/v1/run.mjs "$s" votes | "$out/vote" > "$out/$s-votes.jsonl"
+  node bench/v1/run.mjs "$s" answers > "$out/$s-prompts.jsonl"
+  "$out/evidence" --count < "$out/$s-prompts.jsonl" > "$out/$s-counts.jsonl"
+  "$out/evidence" --respond < "$out/$s-prompts.jsonl" > "$out/$s-answers.jsonl"
+  node bench/v1/stress.mjs "$s" strings | "$out/evidence" --count > "$out/$s-meters.jsonl"
+done
+for study in order100 citations100; do
+  node "bench/$study/plan.mjs" counts | "$out/evidence" --count > "$out/$study-counts.jsonl"
+  for block in 0 1 2 3; do
+    case "$block" in
+      0|3) field=evidence ;;
+      1|2) field=text ;;
+    esac
+    node "bench/$study/plan.mjs" "$block" | "$out/$field" --respond > "$out/$study-block-$block.jsonl"
+  done
+done
+node bench/groups100/plan.mjs > "$out/groups-prompts.jsonl"
+"$out/text" --count < "$out/groups-prompts.jsonl" > "$out/groups-counts.jsonl"
+"$out/text" --respond < "$out/groups-prompts.jsonl" > "$out/groups-answers.jsonl"
+node bench/alternatives100/plan.mjs meters | "$out/text" --count > "$out/alternatives-counts.jsonl"
+node bench/alternatives100/plan.mjs answers > "$out/alternatives-prompts.jsonl"
+"$out/text" --respond < "$out/alternatives-prompts.jsonl" > "$out/alternatives-answers.jsonl"
+```
+
+出典要件は実際に生成した260件だけを送ります。最小化は、収録した単独計数を使って送信文400件を再現します。今回計量した1,520件が元と同じかは `cmp bench/alternatives100/counts.jsonl "$out/alternatives-counts.jsonl"` で確認できます。異なる場合、元の送信文は新しい計数器での最小値を保証しません。
+
+`node bench/source-check.mjs` は、縮約を使わない別の全列挙との4,096件の照合に加え、出典要件の100問と実測済みトークンの数値検査を行います。`node bench/compatibility.mjs` は旧版0.2.2の出力から固定した照合値に対して、従来の呼び出し方を1,024通り確かめます。いずれも `npm run check:v1` に含みます。
+
+原稿の検査には `node bench/v1/blind.mjs`、`node bench/order100/score.mjs blind`、`node bench/citations100/score.mjs blind`、`node bench/groups100/score.mjs blind`、`node bench/alternatives100/score.mjs blind` が収録済みの本文を方式名を伏せて出力します。新しく生成した本文は別途、生成元の入力と対応を取り直し、内容も一から採点します。OSやモデルの更新で結果が変わり得ます。
+
+## 0.2までの記録
+
 ```sh
 npm run check:context
 node bench/report.mjs > results.html

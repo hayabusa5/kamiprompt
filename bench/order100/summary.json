@@ -1,0 +1,527 @@
+{
+  "methods": {
+    "rank-evidence": {
+      "single": {
+        "hits": 20,
+        "extra": 10,
+        "exact": 11,
+        "complete": 20,
+        "cited": 19,
+        "literal": 18,
+        "ok": 19
+      },
+      "pair": {
+        "hits": 112,
+        "extra": 12,
+        "exact": 48,
+        "complete": 52,
+        "cited": 19,
+        "literal": 17,
+        "ok": 18
+      },
+      "absent": {
+        "hits": 0,
+        "extra": 20,
+        "exact": 7,
+        "complete": 0,
+        "cited": 20,
+        "literal": 20,
+        "ok": 20
+      },
+      "all": {
+        "hits": 132,
+        "extra": 42,
+        "exact": 66,
+        "complete": 72,
+        "cited": 58,
+        "literal": 55,
+        "ok": 57
+      },
+      "cost": {
+        "bytes": 28858,
+        "bare": 7235,
+        "failures": 2,
+        "ms": 71431,
+        "inputTokens": 36791,
+        "outputTokens": 2924,
+        "cachedInputTokens": 0
+      }
+    },
+    "rank-text": {
+      "single": {
+        "hits": 20,
+        "extra": 10,
+        "exact": 11,
+        "complete": 20,
+        "cited": 18,
+        "literal": 17,
+        "ok": 18
+      },
+      "pair": {
+        "hits": 112,
+        "extra": 12,
+        "exact": 48,
+        "complete": 52,
+        "cited": 50,
+        "literal": 43,
+        "ok": 50
+      },
+      "absent": {
+        "hits": 0,
+        "extra": 20,
+        "exact": 7,
+        "complete": 0,
+        "cited": 20,
+        "literal": 5,
+        "ok": 5
+      },
+      "all": {
+        "hits": 132,
+        "extra": 42,
+        "exact": 66,
+        "complete": 72,
+        "cited": 88,
+        "literal": 65,
+        "ok": 73
+      },
+      "cost": {
+        "bytes": 28858,
+        "bare": 7235,
+        "failures": 1,
+        "ms": 74561,
+        "inputTokens": 37076,
+        "outputTokens": 3263,
+        "cachedInputTokens": 0
+      }
+    },
+    "reverse-evidence": {
+      "single": {
+        "hits": 20,
+        "extra": 10,
+        "exact": 11,
+        "complete": 20,
+        "cited": 19,
+        "literal": 18,
+        "ok": 19
+      },
+      "pair": {
+        "hits": 112,
+        "extra": 12,
+        "exact": 48,
+        "complete": 52,
+        "cited": 22,
+        "literal": 18,
+        "ok": 22
+      },
+      "absent": {
+        "hits": 0,
+        "extra": 20,
+        "exact": 7,
+        "complete": 0,
+        "cited": 20,
+        "literal": 20,
+        "ok": 20
+      },
+      "all": {
+        "hits": 132,
+        "extra": 42,
+        "exact": 66,
+        "complete": 72,
+        "cited": 61,
+        "literal": 56,
+        "ok": 61
+      },
+      "cost": {
+        "bytes": 28858,
+        "bare": 7235,
+        "failures": 2,
+        "ms": 72045,
+        "inputTokens": 36791,
+        "outputTokens": 3029,
+        "cachedInputTokens": 0
+      }
+    },
+    "reverse-text": {
+      "single": {
+        "hits": 20,
+        "extra": 10,
+        "exact": 11,
+        "complete": 20,
+        "cited": 18,
+        "literal": 17,
+        "ok": 18
+      },
+      "pair": {
+        "hits": 112,
+        "extra": 12,
+        "exact": 48,
+        "complete": 52,
+        "cited": 46,
+        "literal": 39,
+        "ok": 44
+      },
+      "absent": {
+        "hits": 0,
+        "extra": 20,
+        "exact": 7,
+        "complete": 0,
+        "cited": 20,
+        "literal": 6,
+        "ok": 6
+      },
+      "all": {
+        "hits": 132,
+        "extra": 42,
+        "exact": 66,
+        "complete": 72,
+        "cited": 84,
+        "literal": 62,
+        "ok": 68
+      },
+      "cost": {
+        "bytes": 28858,
+        "bare": 7235,
+        "failures": 1,
+        "ms": 73509,
+        "inputTokens": 37076,
+        "outputTokens": 3181,
+        "cachedInputTokens": 0
+      }
+    },
+    "coverage-evidence": {
+      "single": {
+        "hits": 19,
+        "extra": 3,
+        "exact": 17,
+        "complete": 19,
+        "cited": 18,
+        "literal": 18,
+        "ok": 18
+      },
+      "pair": {
+        "hits": 111,
+        "extra": 6,
+        "exact": 50,
+        "complete": 51,
+        "cited": 21,
+        "literal": 19,
+        "ok": 21
+      },
+      "absent": {
+        "hits": 0,
+        "extra": 12,
+        "exact": 11,
+        "complete": 0,
+        "cited": 20,
+        "literal": 20,
+        "ok": 20
+      },
+      "all": {
+        "hits": 130,
+        "extra": 21,
+        "exact": 78,
+        "complete": 70,
+        "cited": 59,
+        "literal": 57,
+        "ok": 59
+      },
+      "cost": {
+        "bytes": 26903,
+        "bare": 6745,
+        "failures": 2,
+        "ms": 70380,
+        "inputTokens": 36301,
+        "outputTokens": 2966,
+        "cachedInputTokens": 0
+      }
+    },
+    "coverage-text": {
+      "single": {
+        "hits": 19,
+        "extra": 3,
+        "exact": 17,
+        "complete": 19,
+        "cited": 17,
+        "literal": 16,
+        "ok": 17
+      },
+      "pair": {
+        "hits": 111,
+        "extra": 6,
+        "exact": 50,
+        "complete": 51,
+        "cited": 50,
+        "literal": 43,
+        "ok": 50
+      },
+      "absent": {
+        "hits": 0,
+        "extra": 12,
+        "exact": 11,
+        "complete": 0,
+        "cited": 20,
+        "literal": 5,
+        "ok": 5
+      },
+      "all": {
+        "hits": 130,
+        "extra": 21,
+        "exact": 78,
+        "complete": 70,
+        "cited": 87,
+        "literal": 64,
+        "ok": 72
+      },
+      "cost": {
+        "bytes": 26903,
+        "bare": 6745,
+        "failures": 1,
+        "ms": 73421,
+        "inputTokens": 36586,
+        "outputTokens": 3239,
+        "cachedInputTokens": 0
+      }
+    }
+  },
+  "paired": [
+    {
+      "a": "rank-evidence",
+      "b": "rank-text",
+      "kind": "pair",
+      "identical": 60,
+      "wins": 32,
+      "losses": 0,
+      "difference": 32,
+      "interval": [
+        23,
+        41
+      ]
+    },
+    {
+      "a": "rank-evidence",
+      "b": "rank-text",
+      "kind": "all",
+      "identical": 100,
+      "wins": 32,
+      "losses": 16,
+      "difference": 16,
+      "interval": [
+        5,
+        27
+      ]
+    },
+    {
+      "a": "rank-evidence",
+      "b": "reverse-evidence",
+      "kind": "pair",
+      "identical": 0,
+      "wins": 12,
+      "losses": 8,
+      "difference": 4,
+      "interval": [
+        -7,
+        14
+      ]
+    },
+    {
+      "a": "rank-evidence",
+      "b": "reverse-evidence",
+      "kind": "all",
+      "identical": 24,
+      "wins": 12,
+      "losses": 8,
+      "difference": 4,
+      "interval": [
+        -6,
+        14
+      ]
+    },
+    {
+      "a": "rank-text",
+      "b": "reverse-text",
+      "kind": "pair",
+      "identical": 0,
+      "wins": 1,
+      "losses": 7,
+      "difference": -6,
+      "interval": [
+        -11,
+        -1
+      ]
+    },
+    {
+      "a": "rank-text",
+      "b": "reverse-text",
+      "kind": "all",
+      "identical": 24,
+      "wins": 2,
+      "losses": 7,
+      "difference": -5,
+      "interval": [
+        -10,
+        1
+      ]
+    },
+    {
+      "a": "reverse-evidence",
+      "b": "reverse-text",
+      "kind": "pair",
+      "identical": 60,
+      "wins": 25,
+      "losses": 3,
+      "difference": 22,
+      "interval": [
+        15,
+        29
+      ]
+    },
+    {
+      "a": "reverse-evidence",
+      "b": "reverse-text",
+      "kind": "all",
+      "identical": 100,
+      "wins": 25,
+      "losses": 18,
+      "difference": 7,
+      "interval": [
+        -2,
+        16
+      ]
+    },
+    {
+      "a": "coverage-evidence",
+      "b": "coverage-text",
+      "kind": "pair",
+      "identical": 60,
+      "wins": 29,
+      "losses": 0,
+      "difference": 29,
+      "interval": [
+        20,
+        38
+      ]
+    },
+    {
+      "a": "coverage-evidence",
+      "b": "coverage-text",
+      "kind": "all",
+      "identical": 100,
+      "wins": 29,
+      "losses": 16,
+      "difference": 13,
+      "interval": [
+        2,
+        25
+      ]
+    },
+    {
+      "a": "rank-evidence",
+      "b": "coverage-evidence",
+      "kind": "pair",
+      "identical": 33,
+      "wins": 7,
+      "losses": 4,
+      "difference": 3,
+      "interval": [
+        -5,
+        10
+      ]
+    },
+    {
+      "a": "rank-evidence",
+      "b": "coverage-evidence",
+      "kind": "all",
+      "identical": 58,
+      "wins": 7,
+      "losses": 5,
+      "difference": 2,
+      "interval": [
+        -6,
+        10
+      ]
+    },
+    {
+      "a": "rank-text",
+      "b": "coverage-text",
+      "kind": "pair",
+      "identical": 33,
+      "wins": 3,
+      "losses": 3,
+      "difference": 0,
+      "interval": [
+        -5,
+        5
+      ]
+    },
+    {
+      "a": "rank-text",
+      "b": "coverage-text",
+      "kind": "all",
+      "identical": 58,
+      "wins": 4,
+      "losses": 5,
+      "difference": -1,
+      "interval": [
+        -8,
+        5
+      ]
+    }
+  ],
+  "readers": {
+    "distinct": 134,
+    "disputed": 1,
+    "sheet": "03ff89984581c8fda8e845026de7610d4bf9838802121fbbe9488e60ab8252c7",
+    "reject": {
+      "rank-evidence": [
+        18,
+        57
+      ],
+      "rank-text": [
+        50,
+        73
+      ],
+      "reverse-evidence": [
+        22,
+        61
+      ],
+      "reverse-text": [
+        44,
+        68
+      ],
+      "coverage-evidence": [
+        21,
+        59
+      ],
+      "coverage-text": [
+        50,
+        72
+      ]
+    },
+    "accept": {
+      "rank-evidence": [
+        19,
+        58
+      ],
+      "rank-text": [
+        50,
+        73
+      ],
+      "reverse-evidence": [
+        22,
+        61
+      ],
+      "reverse-text": [
+        44,
+        68
+      ],
+      "coverage-evidence": [
+        21,
+        59
+      ],
+      "coverage-text": [
+        50,
+        72
+      ]
+    }
+  }
+}

@@ -1,8 +1,10 @@
 'use strict';
 const core=require('./kamiprompt.js');
-const {packContext,selectContext}=require('./context.js');
+const {packContext,selectContext,planContext,selectPlan}=require('./context.js');
 const {createAppleJudge}=require('./apple.js');
 const {createMemory}=require('./memory.js');
+const {checkCitations,requireSources}=require('./citations.js');
+const {planSources}=require('./sources.js');
 
 // Explicit assignments keep named imports available to ESM clients as well.
 exports.roles=core.roles;
@@ -19,6 +21,11 @@ exports.receive=core.receive;
 exports.price=core.price;
 exports.packContext=packContext;
 exports.selectContext=selectContext;
+exports.planContext=planContext;
+exports.selectPlan=selectPlan;
 exports.createAppleJudge=createAppleJudge;
 exports.createMemory=createMemory;
+exports.checkCitations=checkCitations;
+exports.requireSources=requireSources;
+exports.planSources=planSources;
 Object.freeze(module.exports);

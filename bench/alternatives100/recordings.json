@@ -1,0 +1,13 @@
+{
+  "files": {
+    "design.json": "d94c5a49a1df03cb5cbd80aaf37b2dfb0da5785f4d1c913c99f5f60f57e994ac",
+    "counts.jsonl": "6c30dd870619cf8d618ec2f770b21d4c677922ae072db6c899ba77d237744b84",
+    "schedule.json": "62250fd3ef09cabde3a6ec6e32738cbcdd053e310542c1c8698b871f5dcbe06e",
+    "answers.jsonl": "ddeb1d6b21015de7e17b6a727edc1929c08f5cead29dbb341020b2b5f16839a8",
+    "reader-a.json": "27d1e6bd2f90f44e859e002d582279909b4cd100bf182f593f82e153c064d4c5",
+    "reader-b.json": "782178026da7f2ebf77b66ee4ba35ef6b9c545dcdbb659c7ac330a14a1516e71",
+    "adjudication.json": "2335d338d6b72520323ba5fe5e226904c30987cc3c0e4fd9ef30209926f5d871",
+    "ratings.jsonl": "d5f6649d9b06977a161212e629390368640c822bb32b40ee44e7a27d04edb9bd",
+    "summary.json": "ef7c3234fe10484000d859962f885ec147b53ef383b7f8db1b48131172654211"
+  }
+}
