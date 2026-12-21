@@ -1,0 +1,23 @@
+{
+  "sources": {
+    "PROTOCOL.ja.md": "a6a34688c8f2fc059238a66348d0e9e7011b40f257a9e5eff73bd66c69366600",
+    "SOURCES.ja.md": "cc6f21bcb8982e019eabc9f94e9fbe8b2d56096f45560d83a2af45915889a498",
+    "input.jsonl": "1b7e947971c7e069b35f0949b2962872bb9d04da9f1239272f443f10f3fb1193",
+    "independent.json": "4c787a7ded24d10fe2a14120f87696db96b5a2f4491b42cf9eca38a8548f483d",
+    "original/input.jsonl": "b2b1c3d4ba035f7df947da618aca7e823c73f9e8eb1a24f45cb205973c81d5fd",
+    "original/independent.json": "da84edb5c927fc23abf90b780e76a94296579d2f4319e4ff4f09cd915f530e0f",
+    "plan.mjs": "fe8a59f44836792fc9fdac141c6f791661dfb18aafb80f7a33cd736695dd3182",
+    "policies.mjs": "2fdfc1dd09874793de8e34eef482eaa29f01813f5b5d1acff2ac47b51037d215",
+    "score.mjs": "1c15801aea49ba453f48cf646d91a99d44e0999750127fbabd14359eedda882d",
+    "../v1/score.mjs": "540c2fef656f1fa654d7c232ce846cef01f245f230e96b0bebf4a69e596a899d",
+    "../v1/blind.mjs": "f3db54be2087be36ccc16df7530d883109a520b62875bbb2359204815be48b10",
+    "../v1/grade.mjs": "0a1d5f09bac4a016eeb55b1467e40cfc20eacc71a3dd6a3c2b4fde386f7795ab",
+    "../../src/citations.js": "12fc33d762b0b146ad36c8cf1dee88ce1d8642b40e476b37b5c1df1f1b0ddef0",
+    "../../src/context.js": "ffbd891e55efacf247959da4c50fb2ac4a385e78cedf2e18e430529b1b7fdfec",
+    "../../src/budget.js": "b2abb6d1d8c0c25c699d031499e4137fb84c792fc533f6f0c2da505a2cc6e10b",
+    "../../src/search.js": "672feda0e52a133f6bc9f98efa845ea564c22a94690d6ca6c7a3831199028c9b"
+  },
+  "swift": "1335c72e52a565213935aa198cac528fb9a19cca5f4db6f6e364d234b35b6cd8",
+  "inputs": "1bef82c8affa310f60763b743dc590c613b53f4a0bc6b195a52569d42c8cfc15",
+  "calls": 260
+}

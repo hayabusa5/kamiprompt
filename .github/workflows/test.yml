@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [20, 22, 24]
+        node: [20, 22, 24, 26]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,6 +23,10 @@ jobs:
           package-manager-cache: false
       - run: npm test
       - run: npm run check:context
+      - run: npm run check:v1
+      - run: npm run check:package
+      - run: node examples/budget.cjs
+      - run: node examples/shifts.cjs
       - run: node examples/handoff.cjs
       - run: node examples/context.cjs
       - name: Recount the recorded answers
@@ -43,6 +47,7 @@ jobs:
           tar -xzf "$archive" -C "$RUNNER_TEMP/typescript" --strip-components=1
           node "$RUNNER_TEMP/typescript/bin/tsc" --strict --noEmit \
             --target ES2022 --module Node16 --moduleResolution Node16 tests/typecheck.ts
+          node tools/check-package.mjs --tsc "$RUNNER_TEMP/typescript/bin/tsc"
       - name: Check Lean proofs and JavaScript agreement
         if: matrix.node == 24
         run: |

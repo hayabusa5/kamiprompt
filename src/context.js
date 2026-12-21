@@ -4,7 +4,8 @@
 // whether to keep a requirement, approve a note, or expand a recipient list.
 const {isDeepStrictEqual} = require('node:util');
 const kp = require('./kamiprompt.js');
-const {shortlist} = require('./search.js');
+const {shortlist,coverage} = require('./search.js');
+const {budgetOf,compact,fixedPart,fit} = require('./budget.js');
 const text = s => typeof s === 'string' && s.trim().length > 0;
 const validId = id => text(id) || Number.isSafeInteger(id);
 const keyOf = s => s.normalize('NFC').trim().replace(/\s+/gu,' ');
@@ -13,22 +14,48 @@ function integer(n, label, min = 0, max = Number.MAX_SAFE_INTEGER) {
   if (!Number.isSafeInteger(n) || n < min || n > max) throw new RangeError('Invalid '+label);
   return n;
 }
-function settings(options, model) {
+function settings(options, model, planning=false) {
   if (!options || typeof options!=='object' || Array.isArray(options)) throw new TypeError('Invalid context options');
   const {maxBytes=384, maxItems=8, maxCandidates=8, mode='all',
     timeoutMs=15000, signal, searchLimit, clock=Date.now} = options;
-  const allowed = ['maxBytes','maxItems','clock','searchLimit'];
+  const {searchMode,conflictPolicy}=options;
+  const allowed = ['maxBytes','maxItems','clock','searchLimit','searchMode','conflictPolicy'];
+  if (planning) allowed.push('budget','format');
   if (model) allowed.push('maxCandidates','mode','timeoutMs','signal');
   if (Object.keys(options).some(k=>!allowed.includes(k))) throw new TypeError('Unknown context option');
   integer(maxBytes,'maxBytes');
   integer(maxItems,'maxItems');
   if(searchLimit!==undefined) integer(searchLimit,'searchLimit',1);
+  if(searchMode!==undefined && (searchLimit===undefined || !['bm25','coverage'].includes(searchMode)))
+    throw new RangeError('Expected a searchLimit and a valid searchMode');
+  if(conflictPolicy!==undefined && conflictPolicy!=='omit') throw new RangeError('Unknown conflict policy');
   integer(maxCandidates,'maxCandidates');
   integer(timeoutMs,'timeoutMs',1,2147483647);
   if (!['unique','all'].includes(mode)) throw new RangeError('Invalid mode');
   if (typeof clock !== 'function') throw new TypeError('Expected a clock');
   if (signal !== undefined && !(signal instanceof AbortSignal)) throw new TypeError('Expected an AbortSignal');
-  return {maxBytes,maxItems,maxCandidates,mode,timeoutMs,signal,clock,searchLimit};
+  const budget=planning ? budgetOf(options.budget,options.format) : undefined;
+  return {maxBytes,maxItems,maxCandidates,mode,timeoutMs,signal,clock,searchLimit,searchMode,conflictPolicy,budget};
+}
+
+// The host explicitly names single-valued facts. Only eligible, non-rejected
+// text may affect this check. An unkeyed copy must not revive a held note.
+function conflictingTexts(groups,packet,excludedText) {
+  const fixed=new Set([...packet.required,...packet.selected].map(x=>x.key));
+  const first=new Map(), held=new Set();
+  for(const group of groups) for(const {factKey,text} of group){
+    if(factKey==null)continue;
+    const value=keyOf(text);
+    if(excludedText.has(value))continue;
+    if(!validId(factKey))throw new TypeError('Invalid factKey');
+    if(fixed.has(factKey))held.add(value);
+    else if(!first.has(factKey))first.set(factKey,value);
+    else if(first.get(factKey)!==value){
+      held.add(first.get(factKey));
+      held.add(value);
+    }
+  }
+  return held;
 }
 
 // Do not forward arbitrary state, callback tickets, or other recipients' fields.
@@ -83,26 +110,37 @@ function prepare(brief, role, opts) {
     if (reason) audit.set(n.id,reason);
     else groups[(local?0:2)+(n.source==='human'?0:1)].push(n);
   }
+  const conflicts=opts.conflictPolicy==='omit'?conflictingTexts(groups,packet,excludedText):null;
   const seen = new Set(), candidates = [];
-  for (const [priority,group] of groups.entries()) for (const {id,source,text} of group) {
+  for (const [priority,group] of groups.entries()) for (const {id,source,text,expiresAt} of group) {
     const key = keyOf(text);
     const hint = {id,source,text};
     const size = kp.bytes(hint);
     if (excludedText.has(key)) audit.set(id,'rejected');
+    else if (conflicts?.has(key)) audit.set(id,'conflict');
     else if (seen.has(key)) audit.set(id,'duplicate');
     else if (opts.maxItems===0) audit.set(id,'limit');
     else if (size+2 > opts.maxBytes) audit.set(id,'budget');
     else {
-      candidates.push({hint,size,priority});
+      candidates.push({hint,size,priority,expiresAt});
       seen.add(key);
     }
   }
-  const picked=opts.searchLimit===undefined ? candidates : shortlist(input,candidates,audit,opts.searchLimit);
+  const rank=opts.searchMode==='coverage'?coverage:shortlist;
+  const picked=opts.searchLimit===undefined ? candidates : rank(input,candidates,audit,opts.searchLimit);
   return {packet,audit,candidates:picked,ids};
 }
 
-function render(plan,opts,accepted,reason,judged=0) {
+function render(plan,opts,accepted,reason,judged=0,fixed) {
   const {packet,audit,candidates,ids} = plan;
+  if(opts.budget && !fixed)fixed=fixedPart(packet,opts.budget);
+  if(fixed?.over){
+    const {usage,available}=fixed;
+    return {ok:false,reason:'requiredTooLarge',judged,referenceBytes:0,
+      usage:{...usage,shortfall:usage.base-available},
+      audit:[...ids].map(id=>({id,reason:audit.get(id)??'inputBudget'}))};
+  }
+  const meter=fixed && fit(fixed,opts.budget);
   const hints = [];
   let referenceBytes=0;
   for (const {hint,size} of candidates) {
@@ -110,27 +148,43 @@ function render(plan,opts,accepted,reason,judged=0) {
     if (!accepted.has(hint.id)) audit.set(hint.id,reason??'irrelevant');
     else if (hints.length>=opts.maxItems) audit.set(hint.id,'limit');
     else if (next>opts.maxBytes) audit.set(hint.id,'budget');
+    else if (meter && !meter.accepts(hints,hint,next)) audit.set(hint.id,'inputBudget');
     else {
       hints.push(hint);
       referenceBytes=next;
       audit.set(hint.id,'used');
     }
   }
-  if (hints.length) packet.references=hints;
-  // The transport keeps work/version and the full schema. A local prompt can
-  // omit bookkeeping, repeated requests and empty arrays.
-  const {work,version,...body}=packet;
-  if (body.goal===body.input) delete body.goal;
-  for (const key of ['required','selected']) if (!body[key].length) delete body[key];
-  return {packet,prompt:JSON.stringify(body),referenceBytes,judged,
+  const meta={referenceBytes,judged,
     reason:reason??(hints.length?'selected':'none'),
     audit:[...ids].map(id=>({id,reason:audit.get(id)}))};
+  if (meter) return {...meter.finish(hints),...meta};
+  if (hints.length) packet.references=hints;
+  return {packet,prompt:compact(packet),...meta};
 }
 
 function packContext(brief,role,options={}) {
   const opts=settings(options,false);
   const plan=prepare(brief,role,opts);
   return render(plan,opts,new Set(plan.candidates.map(x=>x.hint.id)));
+}
+
+function planContext(brief,role,options) {
+  const opts=settings(options,false,true);
+  const plan=prepare(brief,role,opts);
+  const fixed=fixedPart(plan.packet,opts.budget);
+  const result=render(plan,opts,new Set(plan.candidates.map(x=>x.hint.id)),undefined,0,fixed);
+  // Building a string or running a local tokenizer can cross an expiry.
+  // Keep deadlines out of the wire data and reuse the measured fixed part.
+  if(result.reason==='selected'){
+    let earliest=Infinity;
+    for(const {hint,expiresAt} of plan.candidates){
+      if(expiresAt!=null && plan.audit.get(hint.id)==='used') earliest=Math.min(earliest,expiresAt);
+    }
+    if(earliest!==Infinity && integer(opts.clock(),'clock result')>=earliest)
+      return render(plan,opts,new Set(),'stale',0,fixed);
+  }
+  return result;
 }
 
 // Compare snapshots of the same representation. In particular, structuredClone
@@ -144,11 +198,19 @@ function readSnapshot(readState) {
 // A callback may ignore cancellation. Race it against a single deadline for the
 // whole selection, and never mix a late result with a newer version.
 async function selectContext(readState,role,judge,options={}) {
-  const opts=settings(options,true);
+  return select(readState,role,judge,settings(options,true));
+}
+
+async function selectPlan(readState,role,judge,options) {
+  return select(readState,role,judge,settings(options,true,true));
+}
+
+async function select(readState,role,judge,opts) {
   if (typeof judge!=='function' || typeof readState!=='function') throw new TypeError('Expected callbacks');
   const deadline=performance.now()+opts.timeoutMs;
   const snapshot=readSnapshot(readState);
   const plan=prepare(snapshot,role,opts);
+  const fixed=opts.budget && fixedPart(plan.packet,opts.budget);
   let judged=0;
   function current() {
     const state=readSnapshot(readState);
@@ -156,7 +218,8 @@ async function selectContext(readState,role,judge,options={}) {
     const changed=!isDeepStrictEqual(state,snapshot) || !isDeepStrictEqual(latest.candidates,plan.candidates);
     return {changed,latest};
   }
-  const skip=(p,why)=>render(p,opts,new Set(),why,judged);
+  const skip=(p,why)=>render(p,opts,new Set(),why,judged,p===plan?fixed:undefined);
+  if (fixed?.over) return skip(plan,'requiredTooLarge');
   if (opts.signal?.aborted) return skip(plan,'aborted');
   if (performance.now()>=deadline) return skip(plan,'timeout');
   if (!plan.candidates.length) return skip(plan,'none');
@@ -201,11 +264,20 @@ async function selectContext(readState,role,judge,options={}) {
     if (performance.now()>=deadline) cancel('timeout');
     if (failure) return skip(latest,failure);
     if (opts.mode==='unique' && yes.size>1) return skip(latest,'ambiguous');
-    return render(latest,opts,yes,undefined,judged);
+    const result=render(latest,opts,yes,undefined,judged,fixed);
+    if (fixed) {
+      // Tokenization can take time. Recheck the snapshot, including expiry,
+      // after the final measurement and before releasing any reference.
+      const check=current();
+      if (check.changed) return skip(check.latest,'stale');
+      if (performance.now()>=deadline) cancel('timeout');
+      if (failure) return skip(plan,failure);
+    }
+    return result;
   } finally {
     clearTimeout(timer);
     opts.signal?.removeEventListener('abort',onAbort);
   }
 }
 
-module.exports={packContext,selectContext};
+module.exports={packContext,selectContext,planContext,selectPlan,settings,prepare,readSnapshot};

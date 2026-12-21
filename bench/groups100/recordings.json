@@ -1,0 +1,12 @@
+{
+  "files": {
+    "design.json": "e0112b412b6b4eaa14592e9db7d85bd085becdf914460c4ad9a257c6b95280d9",
+    "counts.jsonl": "d7bdcf7815a74682d8dcb19820b6383eeb17fcb669711450e4bb91ae7a2e529a",
+    "answers.jsonl": "f4d10eaa36a53e7895269db254def2728461cb2177729488fb2030f132893004",
+    "reader-a.json": "eb55e77ee49032c59f4a41e7407420eb7f20df1d64f013f4e6f1d284add94617",
+    "reader-b.json": "d66f3f0c1178b5e62abe94e9aa3a44c5b4ed5641c895708c0818743596dfd30e",
+    "adjudication.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "ratings.jsonl": "4c04fc9db5a1ae02f9d873582bc6cb46810a50d339761d7e3a206e13daf40813",
+    "summary.json": "1af9f0d0faec15052d07ffad77e9c11f5848cc72c3a2ad8e50e2c54b2d4187e5"
+  }
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src @@script-hash@@; style-src @@style-hash@@; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>KamiPrompt 1.0 ｜ 検索と回答を比べる</title>
+<style>@@styles@@</style>
+</head>
+<body><main>
+<header><b>KamiPrompt <span>／ 1.0</span></b><span>端末内の実験記録</span></header>
+<h1>渡した根拠と、返ってきた答え</h1>
+<p class="intro">同じ質問で、どの情報が残り、回答がどう変わったかを見比べられます。架空の日本語資料を使ったApple端末内モデルの実測です。外部への送信はありません。</p>
+<nav aria-label="問題集">
+<button id="search" aria-pressed="true">検索<span>8方式</span></button>
+<button id="order" aria-pressed="false">順序<span>6方式</span></button>
+<button id="citations" aria-pressed="false">引用検査<span>8条件</span></button>
+<button id="groups" aria-pressed="false">出典要件<span>11条件</span></button>
+<button id="alternatives" aria-pressed="false">最小化<span>4方式</span></button>
+</nav>
+<div class="setup">
+<label>比較元 A<select id="first"></select></label>
+<button id="swap" title="方式を入れ替える" aria-label="方式を入れ替える">⇄</button>
+<label>比較先 B<select id="second"></select></label>
+<label>設問の種類<select id="kind"></select></label>
+</div>
+<section class="overview" aria-label="集計" aria-live="polite">
+<p id="scope"></p><div id="metrics"></div>
+<div class="changes"><strong>回答の変化</strong><div id="bar" aria-hidden="true"></div><div id="labels"></div></div>
+</section>
+<p id="caution"></p>
+<details id="all"><summary>全方式の比較表</summary>
+<div class="scroll" role="region" aria-label="方式別の成績" tabindex="0">
+<table><thead><tr><th scope="col">方式</th><th>合格</th><th>完全一致</th><th>正解回収</th><th>余分</th><th>入力 B</th><th>単独計数</th><th>判定入力</th><th>回答入力</th><th>生成回数</th><th>判定失敗</th><th>回答失敗</th></tr></thead>
+<tbody id="table"></tbody></table></div>
+<p class="hint"><span id="units">正解回収と余分は延べメモ数。</span>単独計数と判定・回答の入力はトークン数です。利用量の戻らなかった失敗分は合計に含まれません。</p>
+</details>
+<section id="cases">
+<h2>一問ずつ確かめる</h2>
+<div class="filters">
+<label>回答や選択の変化<select id="filter">
+<option value="all">すべて</option><option value="loss">回答が悪化</option><option value="win">回答が改善</option>
+<option value="miss">正解メモを落とした</option><option value="swap">同じメモで順序が違う</option>
+<option value="same">同じ入力で回答の合否が違う</option><option value="fail">モデルの処理失敗</option>
+<option value="skip">B で生成を省略</option>
+<option value="cost">B で単独トークンが増えた</option>
+<option value="trade">B で短くなり単独トークンが増えた</option>
+</select></label>
+<label>質問・メモ・回答を検索<input type="search" id="find" placeholder="例　講習会"></label>
+</div>
+<div class="pager"><button id="prev" aria-label="前の問題">←</button>
+<label><span class="sr">該当する問題</span><select id="question"></select></label>
+<button id="next" aria-label="次の問題">→</button></div>
+<div aria-live="polite"><p id="result"></p>
+<div id="case">
+<h3 id="title"></h3><div id="gold"></div><div id="comparison"></div>
+<details><summary id="noteCount">候補の全8メモ</summary><ol id="notes"></ol></details>
+</div></div></section>
+<footer><b>読み方</b>
+<p>選択完全一致は正解のメモだけを過不足なく渡した問数です。判定失敗でメモを取り下げた場合も、実際に渡した集合を調べます。回答合格は、必要なメモが実際に入力にあり、回答の引用番号が重複なく正解と一致し、本文も必要な事実を満たした問数です。記載なしと一部のみ記載では引用なしの「情報不足」に限ります。生成失敗も分母に含めています。</p>
+<p>内容は方式名を伏せて2者のAIが採点し、意見が分かれたものは元のメモと照合しました。各問題集は別の100問です。小規模な合成資料と単一の端末内モデルに限った結果です。実測と限界の詳細はソースの docs/V1.ja.md にあります。</p>
+</footer></main>
+<script type="application/json" id="recordings">@@data@@</script>
+<script>@@code@@</script>
+</body></html>

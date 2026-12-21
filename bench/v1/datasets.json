@@ -1,0 +1,14 @@
+{
+  "datasets": {
+    "dev": "9d4ce5276603c23a08257f287fad006e398bcf8972207874d88d3da3ffad3dc1",
+    "english": "88fdbe41e70b0011d82bf7da6dc69bdbdfb1028a6559ffacd76838952b74454c",
+    "holdout": "7ce7335f2d8724b01753343cb2a3798dab66f297081f4f95e6411da10eb75c7b"
+  },
+  "questions": {
+    "dev": "4ddf2fe1fdc65818abdd2a893a734a85e2e9820c4b6b2c0b493849f55fe06719",
+    "english": "583f3e2837dfc5a4f5febcea9d99973e2b48763cb5e192c86f658265d664fcf5",
+    "holdout": "0149702e181baff8027bd3442063a2e3bda3eec47aef4fed2f74ffc2ad9dd1d6"
+  },
+  "oldDesign": "de7c04b86cdd7e430a7ce5e24be107f59f53a65b5148e3510f382544155284cf",
+  "newParser": "262c52f5c8175bf947f0aac31a1f760771335c2f9d50c8214536cfc4c60acdf9"
+}

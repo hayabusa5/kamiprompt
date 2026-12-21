@@ -1,0 +1,22 @@
+{
+  "release": "0.2.2",
+  "source": "5e818b2a148f264a0c4311b004d3c46bc7424bc3",
+  "fingerprints": {
+    "dev": "9d4ce5276603c23a08257f287fad006e398bcf8972207874d88d3da3ffad3dc1",
+    "english": "bd5e9812c8774e220e9f17a13a94cad1f05174074901ebbba6477a28af6624a2",
+    "holdout": "432d19b22a3682e674b07493b600c008478443435a13d80cdc5628673728c171"
+  },
+  "files": {
+    "cases.mjs": "806aea7e7bded68a8616dd998efe4e6078ddbed89aa91f3e92e504785d16424f",
+    "run.mjs": "aec55719a19be18e3274e1bb0793e8f3608ca8229bc17e219905ffa256ef472a",
+    "score.mjs": "540c2fef656f1fa654d7c232ce846cef01f245f230e96b0bebf4a69e596a899d",
+    "stress.mjs": "2bab6765c037998139b957b8e294e53df9306b549b9767d07af8f93c2420f098",
+    "PROTOCOL.ja.md": "f6e33e96f2f4c948eba7e70ba6258025539518b1f9c81b12b7e600a250788ba8",
+    "../../src/context.js": "ffbd891e55efacf247959da4c50fb2ac4a385e78cedf2e18e430529b1b7fdfec",
+    "../../src/budget.js": "94ef3998735d3cfa4c6ead55cd77dbf838749a917cf81e9559b40a51118a1c28",
+    "../../src/kamiprompt.js": "ac21e3389ab1d5e133e41d3f2ad2eb98d4e9514fe6d5f2c8bb6babbc11ea7895",
+    "../../src/search.js": "672feda0e52a133f6bc9f98efa845ea564c22a94690d6ca6c7a3831199028c9b",
+    "../../apple/VerifyMemo.swift": "7548f6307a836f504e7c229e011fd086b77cae6829c761b3b8bbbe46f8275408",
+    "../answers60/Respond.swift": "d8e447034a0a6ea7602356e9cf6deb3a36915a3fffccb8462f84530648541fe8"
+  }
+}

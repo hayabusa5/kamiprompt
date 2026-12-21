@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {build} from '../demo/context/build.mjs';
 import {room} from '../demo/context/room.js';
-import {packContext, references} from '../src/index.js';
+import {packContext, planContext, references} from '../src/index.js';
 
 const read=name=>readFileSync(new URL('../demo/context/'+name,import.meta.url),'utf8');
 const page=build();
@@ -38,14 +38,14 @@ test('the standalone example embeds the sources without loading an external page
   assert.match(page,/default-src 'none'/);
   assert.doesNotMatch(page,/node:child_process|<iframe\b|(?:src|href)=["'](?:https?:|\/\/)/);
   assert.doesNotMatch(app,/\.innerHTML|localStorage|sessionStorage|XMLHttpRequest|\bfetch\(/);
-  for(const source of ['kamiprompt','context','memory','search'])
+  for(const source of ['kamiprompt','context','memory','search','budget'])
     assert(page.includes(readFileSync(new URL('../src/'+source+'.js',import.meta.url),'utf8')));
 });
 test('the packaged synchronous API and the Node library emit the same context in both formats',()=>{
   // Run only our own checked-in factory. No user-provided HTML or code is executed.
   const script=page.split('<script>')[1].split('</script>')[0];
   assert(script.includes(app));
-  const factory=script.replace(app,()=> 'globalThis.lib={packContext,createMemory,room,data};');
+  const factory=script.replace(app,()=> 'globalThis.lib={packContext,planContext,createMemory,room,data};');
   const sandbox={TextEncoder,structuredClone};
   runInNewContext(factory,sandbox,{timeout:1000});
   const lib=sandbox.lib;
@@ -56,6 +56,11 @@ test('the packaged synchronous API and the Node library emit the same context in
       const actual=lib.packContext({...base,...memory.snapshot()},role,opts);
       assert.equal(JSON.stringify(actual),JSON.stringify(expected));
     }
+  for(const format of ['packet','compact'])for(const limit of [0,232,312,410,411,491,512]){
+    const options={searchMode:'coverage',searchLimit:4,budget:{unit:'bytes',limit},format};
+    const r=lib.planContext({...base,...memory.snapshot()},'guide',options);
+    assert.equal(JSON.stringify(r),JSON.stringify(planContext(brief,'guide',options)));
+  }
   memory.pause(4);
   assert.equal(JSON.stringify(lib.packContext({...base,...memory.snapshot()},'guide',{searchLimit:4}).packet.references.map(n=>n.id)),'[6]');
   memory.resume(4);

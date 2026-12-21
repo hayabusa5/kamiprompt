@@ -1,0 +1,47 @@
+'use strict';
+
+// This checks the link to the sent IDs only. The host must keep the actual
+// request plan, renew authorization and evaluate the meaning of the answer.
+const {bytes}=require('./kamiprompt.js');
+const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const validId=id=>Number.isSafeInteger(id)||(typeof id==='string'&&id.trim().length>0);
+const invalid=reason=>({status:'invalid',reason});
+
+function sentIds(plan) {
+  if(!record(plan)||plan.ok!==true||typeof plan.prompt!=='string'||
+     !['selected','none'].includes(plan.reason))return null;
+  let packet;
+  try {packet=JSON.parse(plan.prompt);} catch {return null;}
+  if(!record(packet)||typeof packet.input!=='string'||!packet.input.trim())return null;
+  if(plan.reason==='none'){
+    return plan.referenceBytes===0&&!Object.hasOwn(packet,'references')?new Set():null;
+  }
+  const refs=packet.references;
+  if(!Array.isArray(refs)||!refs.length||bytes(refs)!==plan.referenceBytes)return null;
+  const ids=new Set();
+  for(const ref of refs){
+    if(!record(ref)||!validId(ref.id)||ids.has(ref.id))return null;
+    ids.add(ref.id);
+  }
+  return ids;
+}
+
+function checkCitations(plan,answer){
+  const allowed=sentIds(plan);
+  if(!allowed)return invalid('plan');
+  if(!record(answer)||!Object.hasOwn(answer,'text')||!Object.hasOwn(answer,'evidence')||
+     Object.keys(answer).length!==2)return invalid('answer');
+  const {text,evidence}=answer;
+  if(typeof text!=='string'||!text.trim()||!Array.isArray(evidence))return invalid('answer');
+  if(!evidence.length)return {status:'abstain'};
+  const cited=new Set();
+  for(const id of evidence){
+    if(!validId(id))return invalid('answer');
+    if(!allowed.has(id))return invalid('unknown');
+    if(cited.has(id))return invalid('duplicate');
+    cited.add(id);
+  }
+  return {status:'cited',text,evidence:[...cited]};
+}
+
+module.exports={checkCitations};

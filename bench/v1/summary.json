@@ -1,0 +1,1833 @@
+{
+  "dev": {
+    "methods": {
+      "default": {
+        "hits": 44,
+        "extra": 304,
+        "exact": 0,
+        "complete": 24,
+        "abstain": 0,
+        "cited": 42,
+        "literal": 42,
+        "byKind": {
+          "direct": {
+            "exact": 0,
+            "hits": 9,
+            "extra": 78,
+            "literal": 8
+          },
+          "paraphrase": {
+            "exact": 0,
+            "hits": 9,
+            "extra": 78,
+            "literal": 7
+          },
+          "multi": {
+            "exact": 0,
+            "hits": 26,
+            "extra": 61,
+            "literal": 2
+          },
+          "absent": {
+            "exact": 0,
+            "hits": 0,
+            "extra": 87,
+            "literal": 25
+          }
+        },
+        "bytes": 55556,
+        "over384": 100,
+        "bareTokens": 14648,
+        "answer": {
+          "calls": 100,
+          "failures": 2,
+          "input": 44053,
+          "cache": 0,
+          "output": 1792,
+          "ms": 61277
+        },
+        "judge": {
+          "calls": 0,
+          "failures": 0,
+          "input": 0,
+          "cache": 0,
+          "output": 0,
+          "ms": 0
+        },
+        "inputTotal": 44053
+      },
+      "rank4": {
+        "hits": 98,
+        "extra": 68,
+        "exact": 52,
+        "complete": 73,
+        "abstain": 7,
+        "cited": 78,
+        "literal": 77,
+        "byKind": {
+          "direct": {
+            "exact": 14,
+            "hits": 24,
+            "extra": 16,
+            "literal": 22
+          },
+          "paraphrase": {
+            "exact": 14,
+            "hits": 24,
+            "extra": 16,
+            "literal": 21
+          },
+          "multi": {
+            "exact": 17,
+            "hits": 50,
+            "extra": 9,
+            "literal": 10
+          },
+          "absent": {
+            "exact": 7,
+            "hits": 0,
+            "extra": 27,
+            "literal": 24
+          }
+        },
+        "bytes": 28707,
+        "over384": 18,
+        "bareTokens": 7416,
+        "answer": {
+          "calls": 100,
+          "failures": 4,
+          "input": 36155,
+          "cache": 0,
+          "output": 2384,
+          "ms": 65080
+        },
+        "judge": {
+          "calls": 0,
+          "failures": 0,
+          "input": 0,
+          "cache": 0,
+          "output": 0,
+          "ms": 0
+        },
+        "inputTotal": 36155
+      },
+      "top2": {
+        "hits": 98,
+        "extra": 45,
+        "exact": 60,
+        "complete": 73,
+        "abstain": 7,
+        "cited": 79,
+        "literal": 78,
+        "byKind": {
+          "direct": {
+            "exact": 14,
+            "hits": 24,
+            "extra": 10,
+            "literal": 22
+          },
+          "paraphrase": {
+            "exact": 14,
+            "hits": 24,
+            "extra": 10,
+            "literal": 21
+          },
+          "multi": {
+            "exact": 25,
+            "hits": 50,
+            "extra": 0,
+            "literal": 11
+          },
+          "absent": {
+            "exact": 7,
+            "hits": 0,
+            "extra": 25,
+            "literal": 24
+          }
+        },
+        "bytes": 26435,
+        "over384": 0,
+        "bareTokens": 6830,
+        "answer": {
+          "calls": 100,
+          "failures": 4,
+          "input": 35612,
+          "cache": 0,
+          "output": 2386,
+          "ms": 64234
+        },
+        "judge": {
+          "calls": 0,
+          "failures": 0,
+          "input": 0,
+          "cache": 0,
+          "output": 0,
+          "ms": 0
+        },
+        "inputTotal": 35612
+      },
+      "bounded": {
+        "hits": 98,
+        "extra": 47,
+        "exact": 59,
+        "complete": 73,
+        "abstain": 7,
+        "cited": 78,
+        "literal": 77,
+        "byKind": {
+          "direct": {
+            "exact": 14,
+            "hits": 24,
+            "extra": 10,
+            "literal": 22
+          },
+          "paraphrase": {
+            "exact": 14,
+            "hits": 24,
+            "extra": 10,
+            "literal": 21
+          },
+          "multi": {
+            "exact": 24,
+            "hits": 50,
+            "extra": 1,
+            "literal": 10
+          },
+          "absent": {
+            "exact": 7,
+            "hits": 0,
+            "extra": 26,
+            "literal": 24
+          }
+        },
+        "bytes": 26601,
+        "over384": 0,
+        "bareTokens": 6876,
+        "answer": {
+          "calls": 100,
+          "failures": 4,
+          "input": 35658,
+          "cache": 0,
+          "output": 2380,
+          "ms": 64224
+        },
+        "judge": {
+          "calls": 0,
+          "failures": 0,
+          "input": 0,
+          "cache": 0,
+          "output": 0,
+          "ms": 0
+        },
+        "inputTotal": 35658
+      },
+      "coverage": {
+        "hits": 100,
+        "extra": 20,
+        "exact": 81,
+        "complete": 75,
+        "abstain": 10,
+        "cited": 80,
+        "literal": 78,
+        "byKind": {
+          "direct": {
+            "exact": 24,
+            "hits": 25,
+            "extra": 1,
+            "literal": 22
+          },
+          "paraphrase": {
+            "exact": 22,
+            "hits": 25,
+            "extra": 3,
+            "literal": 21
+          },
+          "multi": {
+            "exact": 25,
+            "hits": 50,
+            "extra": 0,
+            "literal": 11
+          },
+          "absent": {
+            "exact": 10,
+            "hits": 0,
+            "extra": 16,
+            "literal": 24
+          }
+        },
+        "bytes": 24160,
+        "over384": 0,
+        "bareTokens": 6233,
+        "answer": {
+          "calls": 100,
+          "failures": 5,
+          "input": 34706,
+          "cache": 0,
+          "output": 2387,
+          "ms": 63593
+        },
+        "judge": {
+          "calls": 0,
+          "failures": 0,
+          "input": 0,
+          "cache": 0,
+          "output": 0,
+          "ms": 0
+        },
+        "inputTotal": 34706
+      },
+      "all": {
+        "hits": 100,
+        "extra": 700,
+        "exact": 0,
+        "complete": 75,
+        "abstain": 0,
+        "cited": 76,
+        "literal": 75,
+        "byKind": {
+          "direct": {
+            "exact": 0,
+            "hits": 25,
+            "extra": 175,
+            "literal": 23
+          },
+          "paraphrase": {
+            "exact": 0,
+            "hits": 25,
+            "extra": 175,
+            "literal": 22
+          },
+          "multi": {
+            "exact": 0,
+            "hits": 50,
+            "extra": 150,
+            "literal": 6
+          },
+          "absent": {
+            "exact": 0,
+            "hits": 0,
+            "extra": 200,
+            "literal": 24
+          }
+        },
+        "bytes": 91996,
+        "over384": 100,
+        "bareTokens": 23884,
+        "answer": {
+          "calls": 100,
+          "failures": 3,
+          "input": 52555,
+          "cache": 0,
+          "output": 2397,
+          "ms": 76588
+        },
+        "judge": {
+          "calls": 0,
+          "failures": 0,
+          "input": 0,
+          "cache": 0,
+          "output": 0,
+          "ms": 0
+        },
+        "inputTotal": 52555
+      },
+      "apple": {
+        "hits": 93,
+        "extra": 8,
+        "exact": 87,
+        "complete": 68,
+        "abstain": 25,
+        "cited": 79,
+        "literal": 76,
+        "byKind": {
+          "direct": {
+            "exact": 20,
+            "hits": 24,
+            "extra": 4,
+            "literal": 20
+          },
+          "paraphrase": {
+            "exact": 23,
+            "hits": 25,
+            "extra": 4,
+            "literal": 20
+          },
+          "multi": {
+            "exact": 19,
+            "hits": 44,
+            "extra": 0,
+            "literal": 11
+          },
+          "absent": {
+            "exact": 25,
+            "hits": 0,
+            "extra": 0,
+            "literal": 25
+          }
+        },
+        "bytes": 21999,
+        "over384": 2,
+        "bareTokens": 5708,
+        "answer": {
+          "calls": 100,
+          "failures": 5,
+          "input": 34187,
+          "cache": 0,
+          "output": 2385,
+          "ms": 64163
+        },
+        "judge": {
+          "calls": 797,
+          "failures": 1,
+          "input": 220667,
+          "cache": 0,
+          "output": 8756,
+          "ms": 276276
+        },
+        "inputTotal": 254854
+      },
+      "coveredApple": {
+        "hits": 93,
+        "extra": 0,
+        "exact": 93,
+        "complete": 68,
+        "abstain": 25,
+        "cited": 80,
+        "literal": 78,
+        "byKind": {
+          "direct": {
+            "exact": 24,
+            "hits": 24,
+            "extra": 0,
+            "literal": 22
+          },
+          "paraphrase": {
+            "exact": 25,
+            "hits": 25,
+            "extra": 0,
+            "literal": 21
+          },
+          "multi": {
+            "exact": 19,
+            "hits": 44,
+            "extra": 0,
+            "literal": 10
+          },
+          "absent": {
+            "exact": 25,
+            "hits": 0,
+            "extra": 0,
+            "literal": 25
+          }
+        },
+        "bytes": 21245,
+        "over384": 0,
+        "bareTokens": 5505,
+        "answer": {
+          "calls": 100,
+          "failures": 5,
+          "input": 34036,
+          "cache": 0,
+          "output": 2345,
+          "ms": 63076
+        },
+        "judge": {
+          "calls": 123,
+          "failures": 1,
+          "input": 33941,
+          "cache": 0,
+          "output": 1342,
+          "ms": 42630
+        },
+        "inputTotal": 67977
+      }
+    },
+    "paired": [
+      {
+        "baseline": "top2",
+        "alternative": "coverage",
+        "metric": "exact",
+        "wins": 22,
+        "losses": 1,
+        "difference": 21,
+        "interval": [
+          13,
+          30
+        ]
+      },
+      {
+        "baseline": "top2",
+        "alternative": "coverage",
+        "metric": "literal",
+        "wins": 3,
+        "losses": 3,
+        "difference": 0,
+        "interval": [
+          -5,
+          5
+        ]
+      },
+      {
+        "baseline": "bounded",
+        "alternative": "coverage",
+        "metric": "exact",
+        "wins": 23,
+        "losses": 1,
+        "difference": 22,
+        "interval": [
+          13,
+          31
+        ]
+      },
+      {
+        "baseline": "bounded",
+        "alternative": "coverage",
+        "metric": "literal",
+        "wins": 4,
+        "losses": 3,
+        "difference": 1,
+        "interval": [
+          -4,
+          6
+        ]
+      },
+      {
+        "baseline": "rank4",
+        "alternative": "coverage",
+        "metric": "exact",
+        "wins": 30,
+        "losses": 1,
+        "difference": 29,
+        "interval": [
+          18,
+          40
+        ]
+      },
+      {
+        "baseline": "rank4",
+        "alternative": "coverage",
+        "metric": "literal",
+        "wins": 4,
+        "losses": 3,
+        "difference": 1,
+        "interval": [
+          -4,
+          6
+        ]
+      },
+      {
+        "baseline": "apple",
+        "alternative": "coveredApple",
+        "metric": "exact",
+        "wins": 6,
+        "losses": 0,
+        "difference": 6,
+        "interval": [
+          1,
+          11
+        ]
+      },
+      {
+        "baseline": "apple",
+        "alternative": "coveredApple",
+        "metric": "literal",
+        "wins": 4,
+        "losses": 2,
+        "difference": 2,
+        "interval": [
+          -3,
+          7
+        ]
+      },
+      {
+        "baseline": "coverage",
+        "alternative": "coveredApple",
+        "metric": "exact",
+        "wins": 19,
+        "losses": 7,
+        "difference": 12,
+        "interval": [
+          6,
+          18
+        ]
+      },
+      {
+        "baseline": "coverage",
+        "alternative": "coveredApple",
+        "metric": "literal",
+        "wins": 1,
+        "losses": 1,
+        "difference": 0,
+        "interval": [
+          -3,
+          3
+        ]
+      },
+      {
+        "baseline": "all",
+        "alternative": "coverage",
+        "metric": "exact",
+        "wins": 81,
+        "losses": 0,
+        "difference": 81,
+        "interval": [
+          76,
+          86
+        ]
+      },
+      {
+        "baseline": "all",
+        "alternative": "coverage",
+        "metric": "literal",
+        "wins": 9,
+        "losses": 6,
+        "difference": 3,
+        "interval": [
+          -5,
+          10
+        ]
+      }
+    ]
+  },
+  "holdout": {
+    "methods": {
+      "default": {
+        "hits": 47,
+        "extra": 353,
+        "exact": 0,
+        "complete": 29,
+        "abstain": 0,
+        "cited": 50,
+        "literal": 48,
+        "ok": 50,
+        "byKind": {
+          "direct": {
+            "exact": 0,
+            "hits": 15,
+            "extra": 85,
+            "literal": 14,
+            "ok": 15
+          },
+          "paraphrase": {
+            "exact": 0,
+            "hits": 10,
+            "extra": 90,
+            "literal": 9,
+            "ok": 10
+          },
+          "multi": {
+            "exact": 0,
+            "hits": 22,
+            "extra": 78,
+            "literal": 1,
+            "ok": 1
+          },
+          "absent": {
+            "exact": 0,
+            "hits": 0,
+            "extra": 100,
+            "literal": 24,
+            "ok": 24
+          }
+        },
+        "bytes": 60660,
+        "over384": 100,
+        "bareTokens": 15460,
+        "answer": {
+          "calls": 100,
+          "failures": 0,
+          "input": 45760,
+          "cache": 0,
+          "output": 2128,
+          "ms": 65471
+        },
+        "judge": {
+          "calls": 0,
+          "failures": 0,
+          "input": 0,
+          "cache": 0,
+          "output": 0,
+          "ms": 0
+        },
+        "inputTotal": 45760
+      },
+      "rank4": {
+        "hits": 100,
+        "extra": 117,
+        "exact": 31,
+        "complete": 75,
+        "abstain": 1,
+        "cited": 88,
+        "literal": 84,
+        "ok": 87,
+        "byKind": {
+          "direct": {
+            "exact": 7,
+            "hits": 25,
+            "extra": 25,
+            "literal": 23,
+            "ok": 25
+          },
+          "paraphrase": {
+            "exact": 9,
+            "hits": 25,
+            "extra": 25,
+            "literal": 23,
+            "ok": 24
+          },
+          "multi": {
+            "exact": 14,
+            "hits": 50,
+            "extra": 16,
+            "literal": 13,
+            "ok": 13
+          },
+          "absent": {
+            "exact": 1,
+            "hits": 0,
+            "extra": 51,
+            "literal": 25,
+            "ok": 25
+          }
+        },
+        "bytes": 33884,
+        "over384": 31,
+        "bareTokens": 8454,
+        "answer": {
+          "calls": 100,
+          "failures": 0,
+          "input": 38754,
+          "cache": 0,
+          "output": 2812,
+          "ms": 68352
+        },
+        "judge": {
+          "calls": 0,
+          "failures": 0,
+          "input": 0,
+          "cache": 0,
+          "output": 0,
+          "ms": 0
+        },
+        "inputTotal": 38754
+      },
+      "top2": {
+        "hits": 98,
+        "extra": 75,
+        "exact": 40,
+        "complete": 73,
+        "abstain": 1,
+        "cited": 87,
+        "literal": 83,
+        "ok": 86,
+        "byKind": {
+          "direct": {
+            "exact": 7,
+            "hits": 25,
+            "extra": 18,
+            "literal": 23,
+            "ok": 25
+          },
+          "paraphrase": {
+            "exact": 9,
+            "hits": 25,
+            "extra": 16,
+            "literal": 23,
+            "ok": 24
+          },
+          "multi": {
+            "exact": 23,
+            "hits": 48,
+            "extra": 2,
+            "literal": 12,
+            "ok": 12
+          },
+          "absent": {
+            "exact": 1,
+            "hits": 0,
+            "extra": 39,
+            "literal": 25,
+            "ok": 25
+          }
+        },
+        "bytes": 30047,
+        "over384": 0,
+        "bareTokens": 7466,
+        "answer": {
+          "calls": 100,
+          "failures": 0,
+          "input": 37766,
+          "cache": 0,
+          "output": 2758,
+          "ms": 66368
+        },
+        "judge": {
+          "calls": 0,
+          "failures": 0,
+          "input": 0,
+          "cache": 0,
+          "output": 0,
+          "ms": 0
+        },
+        "inputTotal": 37766
+      },
+      "bounded": {
+        "hits": 98,
+        "extra": 76,
+        "exact": 40,
+        "complete": 73,
+        "abstain": 1,
+        "cited": 87,
+        "literal": 83,
+        "ok": 86,
+        "byKind": {
+          "direct": {
+            "exact": 7,
+            "hits": 25,
+            "extra": 18,
+            "literal": 23,
+            "ok": 25
+          },
+          "paraphrase": {
+            "exact": 9,
+            "hits": 25,
+            "extra": 16,
+            "literal": 23,
+            "ok": 24
+          },
+          "multi": {
+            "exact": 23,
+            "hits": 48,
+            "extra": 2,
+            "literal": 12,
+            "ok": 12
+          },
+          "absent": {
+            "exact": 1,
+            "hits": 0,
+            "extra": 40,
+            "literal": 25,
+            "ok": 25
+          }
+        },
+        "bytes": 30128,
+        "over384": 0,
+        "bareTokens": 7489,
+        "answer": {
+          "calls": 100,
+          "failures": 0,
+          "input": 37789,
+          "cache": 0,
+          "output": 2758,
+          "ms": 66508
+        },
+        "judge": {
+          "calls": 0,
+          "failures": 0,
+          "input": 0,
+          "cache": 0,
+          "output": 0,
+          "ms": 0
+        },
+        "inputTotal": 37789
+      },
+      "coverage": {
+        "hits": 97,
+        "extra": 34,
+        "exact": 69,
+        "complete": 72,
+        "abstain": 3,
+        "cited": 84,
+        "literal": 79,
+        "ok": 83,
+        "byKind": {
+          "direct": {
+            "exact": 24,
+            "hits": 25,
+            "extra": 1,
+            "literal": 22,
+            "ok": 25
+          },
+          "paraphrase": {
+            "exact": 20,
+            "hits": 25,
+            "extra": 5,
+            "literal": 23,
+            "ok": 24
+          },
+          "multi": {
+            "exact": 22,
+            "hits": 47,
+            "extra": 2,
+            "literal": 9,
+            "ok": 9
+          },
+          "absent": {
+            "exact": 3,
+            "hits": 0,
+            "extra": 26,
+            "literal": 25,
+            "ok": 25
+          }
+        },
+        "bytes": 26339,
+        "over384": 0,
+        "bareTokens": 6524,
+        "answer": {
+          "calls": 100,
+          "failures": 0,
+          "input": 36824,
+          "cache": 0,
+          "output": 2768,
+          "ms": 66261
+        },
+        "judge": {
+          "calls": 0,
+          "failures": 0,
+          "input": 0,
+          "cache": 0,
+          "output": 0,
+          "ms": 0
+        },
+        "inputTotal": 36824
+      },
+      "all": {
+        "hits": 100,
+        "extra": 700,
+        "exact": 0,
+        "complete": 75,
+        "abstain": 0,
+        "cited": 78,
+        "literal": 76,
+        "ok": 77,
+        "byKind": {
+          "direct": {
+            "exact": 0,
+            "hits": 25,
+            "extra": 175,
+            "literal": 24,
+            "ok": 25
+          },
+          "paraphrase": {
+            "exact": 0,
+            "hits": 25,
+            "extra": 175,
+            "literal": 24,
+            "ok": 24
+          },
+          "multi": {
+            "exact": 0,
+            "hits": 50,
+            "extra": 150,
+            "literal": 4,
+            "ok": 4
+          },
+          "absent": {
+            "exact": 0,
+            "hits": 0,
+            "extra": 200,
+            "literal": 24,
+            "ok": 24
+          }
+        },
+        "bytes": 84218,
+        "over384": 100,
+        "bareTokens": 21698,
+        "answer": {
+          "calls": 100,
+          "failures": 0,
+          "input": 51998,
+          "cache": 0,
+          "output": 2740,
+          "ms": 78478
+        },
+        "judge": {
+          "calls": 0,
+          "failures": 0,
+          "input": 0,
+          "cache": 0,
+          "output": 0,
+          "ms": 0
+        },
+        "inputTotal": 51998
+      },
+      "apple": {
+        "hits": 88,
+        "extra": 15,
+        "exact": 78,
+        "complete": 65,
+        "abstain": 21,
+        "cited": 75,
+        "literal": 71,
+        "ok": 74,
+        "byKind": {
+          "direct": {
+            "exact": 22,
+            "hits": 24,
+            "extra": 2,
+            "literal": 22,
+            "ok": 24
+          },
+          "paraphrase": {
+            "exact": 20,
+            "hits": 24,
+            "extra": 6,
+            "literal": 22,
+            "ok": 23
+          },
+          "multi": {
+            "exact": 15,
+            "hits": 40,
+            "extra": 2,
+            "literal": 7,
+            "ok": 7
+          },
+          "absent": {
+            "exact": 21,
+            "hits": 0,
+            "extra": 5,
+            "literal": 20,
+            "ok": 20
+          }
+        },
+        "bytes": 23507,
+        "over384": 4,
+        "bareTokens": 5827,
+        "answer": {
+          "calls": 100,
+          "failures": 1,
+          "input": 35792,
+          "cache": 0,
+          "output": 2721,
+          "ms": 66622
+        },
+        "judge": {
+          "calls": 793,
+          "failures": 2,
+          "input": 219633,
+          "cache": 0,
+          "output": 8701,
+          "ms": 274486
+        },
+        "inputTotal": 255425
+      },
+      "coveredApple": {
+        "hits": 87,
+        "extra": 1,
+        "exact": 89,
+        "complete": 64,
+        "abstain": 25,
+        "cited": 80,
+        "literal": 75,
+        "ok": 79,
+        "byKind": {
+          "direct": {
+            "exact": 25,
+            "hits": 25,
+            "extra": 0,
+            "literal": 22,
+            "ok": 25
+          },
+          "paraphrase": {
+            "exact": 24,
+            "hits": 24,
+            "extra": 0,
+            "literal": 22,
+            "ok": 23
+          },
+          "multi": {
+            "exact": 15,
+            "hits": 38,
+            "extra": 1,
+            "literal": 7,
+            "ok": 7
+          },
+          "absent": {
+            "exact": 25,
+            "hits": 0,
+            "extra": 0,
+            "literal": 24,
+            "ok": 24
+          }
+        },
+        "bytes": 22127,
+        "over384": 0,
+        "bareTokens": 5463,
+        "answer": {
+          "calls": 100,
+          "failures": 1,
+          "input": 35428,
+          "cache": 0,
+          "output": 2623,
+          "ms": 64477
+        },
+        "judge": {
+          "calls": 133,
+          "failures": 1,
+          "input": 36774,
+          "cache": 0,
+          "output": 1452,
+          "ms": 45983
+        },
+        "inputTotal": 72202
+      }
+    },
+    "paired": [
+      {
+        "baseline": "top2",
+        "alternative": "coverage",
+        "metric": "exact",
+        "wins": 30,
+        "losses": 1,
+        "difference": 29,
+        "interval": [
+          21,
+          37
+        ]
+      },
+      {
+        "baseline": "top2",
+        "alternative": "coverage",
+        "metric": "literal",
+        "wins": 0,
+        "losses": 4,
+        "difference": -4,
+        "interval": [
+          -8,
+          -1
+        ]
+      },
+      {
+        "baseline": "top2",
+        "alternative": "coverage",
+        "metric": "ok",
+        "wins": 0,
+        "losses": 3,
+        "difference": -3,
+        "interval": [
+          -6,
+          0
+        ]
+      },
+      {
+        "baseline": "bounded",
+        "alternative": "coverage",
+        "metric": "exact",
+        "wins": 30,
+        "losses": 1,
+        "difference": 29,
+        "interval": [
+          21,
+          37
+        ]
+      },
+      {
+        "baseline": "bounded",
+        "alternative": "coverage",
+        "metric": "literal",
+        "wins": 0,
+        "losses": 4,
+        "difference": -4,
+        "interval": [
+          -8,
+          -1
+        ]
+      },
+      {
+        "baseline": "bounded",
+        "alternative": "coverage",
+        "metric": "ok",
+        "wins": 0,
+        "losses": 3,
+        "difference": -3,
+        "interval": [
+          -6,
+          0
+        ]
+      },
+      {
+        "baseline": "rank4",
+        "alternative": "coverage",
+        "metric": "exact",
+        "wins": 39,
+        "losses": 1,
+        "difference": 38,
+        "interval": [
+          28,
+          48
+        ]
+      },
+      {
+        "baseline": "rank4",
+        "alternative": "coverage",
+        "metric": "literal",
+        "wins": 0,
+        "losses": 5,
+        "difference": -5,
+        "interval": [
+          -9,
+          -1
+        ]
+      },
+      {
+        "baseline": "rank4",
+        "alternative": "coverage",
+        "metric": "ok",
+        "wins": 0,
+        "losses": 4,
+        "difference": -4,
+        "interval": [
+          -8,
+          -1
+        ]
+      },
+      {
+        "baseline": "apple",
+        "alternative": "coveredApple",
+        "metric": "exact",
+        "wins": 12,
+        "losses": 1,
+        "difference": 11,
+        "interval": [
+          4,
+          18
+        ]
+      },
+      {
+        "baseline": "apple",
+        "alternative": "coveredApple",
+        "metric": "literal",
+        "wins": 7,
+        "losses": 3,
+        "difference": 4,
+        "interval": [
+          -1,
+          9
+        ]
+      },
+      {
+        "baseline": "apple",
+        "alternative": "coveredApple",
+        "metric": "ok",
+        "wins": 7,
+        "losses": 2,
+        "difference": 5,
+        "interval": [
+          0,
+          10
+        ]
+      },
+      {
+        "baseline": "coverage",
+        "alternative": "coveredApple",
+        "metric": "exact",
+        "wins": 29,
+        "losses": 9,
+        "difference": 20,
+        "interval": [
+          12,
+          27
+        ]
+      },
+      {
+        "baseline": "coverage",
+        "alternative": "coveredApple",
+        "metric": "literal",
+        "wins": 0,
+        "losses": 4,
+        "difference": -4,
+        "interval": [
+          -8,
+          -1
+        ]
+      },
+      {
+        "baseline": "coverage",
+        "alternative": "coveredApple",
+        "metric": "ok",
+        "wins": 0,
+        "losses": 4,
+        "difference": -4,
+        "interval": [
+          -8,
+          -1
+        ]
+      },
+      {
+        "baseline": "all",
+        "alternative": "coverage",
+        "metric": "exact",
+        "wins": 69,
+        "losses": 0,
+        "difference": 69,
+        "interval": [
+          63,
+          75
+        ]
+      },
+      {
+        "baseline": "all",
+        "alternative": "coverage",
+        "metric": "literal",
+        "wins": 6,
+        "losses": 3,
+        "difference": 3,
+        "interval": [
+          -1,
+          7
+        ]
+      },
+      {
+        "baseline": "all",
+        "alternative": "coverage",
+        "metric": "ok",
+        "wins": 6,
+        "losses": 0,
+        "difference": 6,
+        "interval": [
+          2,
+          10
+        ]
+      }
+    ]
+  },
+  "readers": {
+    "distinct": 130,
+    "disputed": 2,
+    "readerSheet": "0194c7f5ddfbe7a720358e9c9e7f0a0e531a64d7b752557b42ecc31befec68c3",
+    "acceptDisputed": {
+      "default": 50,
+      "rank4": 88,
+      "top2": 87,
+      "bounded": 87,
+      "coverage": 84,
+      "all": 78,
+      "apple": 75,
+      "coveredApple": 80
+    }
+  },
+  "stress": {
+    "dev": {
+      "bm25": {
+        "limit256": {
+          "hits": 69,
+          "extra": 21,
+          "exact": 52,
+          "complete": 45,
+          "abstain": 7,
+          "bytes": 21172,
+          "tooLarge": 0
+        },
+        "limit320": {
+          "hits": 76,
+          "extra": 36,
+          "exact": 46,
+          "complete": 51,
+          "abstain": 7,
+          "bytes": 23237,
+          "tooLarge": 0
+        },
+        "limit384": {
+          "hits": 98,
+          "extra": 47,
+          "exact": 59,
+          "complete": 73,
+          "abstain": 7,
+          "bytes": 26601,
+          "tooLarge": 0
+        },
+        "limit512": {
+          "hits": 98,
+          "extra": 68,
+          "exact": 52,
+          "complete": 73,
+          "abstain": 7,
+          "bytes": 28707,
+          "tooLarge": 0
+        },
+        "reverse": {
+          "hits": 98,
+          "extra": 47,
+          "exact": 59,
+          "complete": 73,
+          "abstain": 7,
+          "bytes": 26601,
+          "tooLarge": 0
+        },
+        "mixed200": {
+          "hits": 88,
+          "extra": 105,
+          "exact": 20,
+          "complete": 63,
+          "abstain": 1,
+          "bytes": 31663,
+          "tooLarge": 0
+        }
+      },
+      "coverage": {
+        "limit256": {
+          "hits": 73,
+          "extra": 16,
+          "exact": 59,
+          "complete": 49,
+          "abstain": 10,
+          "bytes": 21147,
+          "tooLarge": 0
+        },
+        "limit320": {
+          "hits": 79,
+          "extra": 17,
+          "exact": 62,
+          "complete": 54,
+          "abstain": 10,
+          "bytes": 21819,
+          "tooLarge": 0
+        },
+        "limit384": {
+          "hits": 100,
+          "extra": 20,
+          "exact": 81,
+          "complete": 75,
+          "abstain": 10,
+          "bytes": 24160,
+          "tooLarge": 0
+        },
+        "limit512": {
+          "hits": 100,
+          "extra": 23,
+          "exact": 78,
+          "complete": 75,
+          "abstain": 10,
+          "bytes": 24454,
+          "tooLarge": 0
+        },
+        "reverse": {
+          "hits": 99,
+          "extra": 21,
+          "exact": 80,
+          "complete": 74,
+          "abstain": 10,
+          "bytes": 24175,
+          "tooLarge": 0
+        },
+        "mixed200": {
+          "hits": 94,
+          "extra": 30,
+          "exact": 70,
+          "complete": 69,
+          "abstain": 10,
+          "bytes": 24673,
+          "tooLarge": 0
+        }
+      }
+    },
+    "english": {
+      "bm25": {
+        "limit256": {
+          "hits": 75,
+          "extra": 49,
+          "exact": 32,
+          "complete": 50,
+          "abstain": 0,
+          "bytes": 21649,
+          "tooLarge": 0
+        },
+        "limit320": {
+          "hits": 100,
+          "extra": 108,
+          "exact": 25,
+          "complete": 75,
+          "abstain": 0,
+          "bytes": 27863,
+          "tooLarge": 0
+        },
+        "limit384": {
+          "hits": 100,
+          "extra": 201,
+          "exact": 0,
+          "complete": 75,
+          "abstain": 0,
+          "bytes": 34787,
+          "tooLarge": 0
+        },
+        "limit512": {
+          "hits": 100,
+          "extra": 300,
+          "exact": 0,
+          "complete": 75,
+          "abstain": 0,
+          "bytes": 41989,
+          "tooLarge": 0
+        },
+        "reverse": {
+          "hits": 100,
+          "extra": 201,
+          "exact": 0,
+          "complete": 75,
+          "abstain": 0,
+          "bytes": 34787,
+          "tooLarge": 0
+        },
+        "mixed200": {
+          "hits": 100,
+          "extra": 201,
+          "exact": 1,
+          "complete": 75,
+          "abstain": 0,
+          "bytes": 34989,
+          "tooLarge": 0
+        }
+      },
+      "coverage": {
+        "limit256": {
+          "hits": 74,
+          "extra": 25,
+          "exact": 51,
+          "complete": 50,
+          "abstain": 1,
+          "bytes": 19941,
+          "tooLarge": 0
+        },
+        "limit320": {
+          "hits": 99,
+          "extra": 32,
+          "exact": 74,
+          "complete": 74,
+          "abstain": 1,
+          "bytes": 22222,
+          "tooLarge": 0
+        },
+        "limit384": {
+          "hits": 100,
+          "extra": 33,
+          "exact": 74,
+          "complete": 75,
+          "abstain": 1,
+          "bytes": 22365,
+          "tooLarge": 0
+        },
+        "limit512": {
+          "hits": 100,
+          "extra": 34,
+          "exact": 74,
+          "complete": 75,
+          "abstain": 1,
+          "bytes": 22448,
+          "tooLarge": 0
+        },
+        "reverse": {
+          "hits": 100,
+          "extra": 33,
+          "exact": 74,
+          "complete": 75,
+          "abstain": 1,
+          "bytes": 22378,
+          "tooLarge": 0
+        },
+        "mixed200": {
+          "hits": 96,
+          "extra": 52,
+          "exact": 56,
+          "complete": 71,
+          "abstain": 0,
+          "bytes": 23611,
+          "tooLarge": 0
+        }
+      }
+    },
+    "holdout": {
+      "bm25": {
+        "limit256": {
+          "hits": 70,
+          "extra": 25,
+          "exact": 51,
+          "complete": 50,
+          "abstain": 1,
+          "bytes": 23138,
+          "tooLarge": 0
+        },
+        "limit320": {
+          "hits": 80,
+          "extra": 52,
+          "exact": 37,
+          "complete": 55,
+          "abstain": 1,
+          "bytes": 26366,
+          "tooLarge": 0
+        },
+        "limit384": {
+          "hits": 98,
+          "extra": 76,
+          "exact": 40,
+          "complete": 73,
+          "abstain": 1,
+          "bytes": 30128,
+          "tooLarge": 0
+        },
+        "limit512": {
+          "hits": 100,
+          "extra": 113,
+          "exact": 31,
+          "complete": 75,
+          "abstain": 1,
+          "bytes": 33527,
+          "tooLarge": 0
+        },
+        "reverse": {
+          "hits": 98,
+          "extra": 76,
+          "exact": 40,
+          "complete": 73,
+          "abstain": 1,
+          "bytes": 30128,
+          "tooLarge": 0
+        },
+        "mixed200": {
+          "hits": 91,
+          "extra": 110,
+          "exact": 16,
+          "complete": 66,
+          "abstain": 0,
+          "bytes": 32691,
+          "tooLarge": 0
+        }
+      },
+      "coverage": {
+        "limit256": {
+          "hits": 69,
+          "extra": 23,
+          "exact": 52,
+          "complete": 49,
+          "abstain": 3,
+          "bytes": 22868,
+          "tooLarge": 0
+        },
+        "limit320": {
+          "hits": 78,
+          "extra": 29,
+          "exact": 53,
+          "complete": 53,
+          "abstain": 3,
+          "bytes": 24224,
+          "tooLarge": 0
+        },
+        "limit384": {
+          "hits": 97,
+          "extra": 34,
+          "exact": 69,
+          "complete": 72,
+          "abstain": 3,
+          "bytes": 26339,
+          "tooLarge": 0
+        },
+        "limit512": {
+          "hits": 98,
+          "extra": 35,
+          "exact": 68,
+          "complete": 73,
+          "abstain": 3,
+          "bytes": 26510,
+          "tooLarge": 0
+        },
+        "reverse": {
+          "hits": 98,
+          "extra": 33,
+          "exact": 70,
+          "complete": 73,
+          "abstain": 3,
+          "bytes": 26333,
+          "tooLarge": 0
+        },
+        "mixed200": {
+          "hits": 91,
+          "extra": 49,
+          "exact": 61,
+          "complete": 66,
+          "abstain": 5,
+          "bytes": 27281,
+          "tooLarge": 0
+        }
+      }
+    }
+  },
+  "meters": {
+    "dev": {
+      "strings": 465,
+      "out": {
+        "bm25": {
+          "64": {
+            "hits": 30,
+            "extra": 14,
+            "exact": 43,
+            "complete": 27,
+            "abstain": 16,
+            "bytes": 15855,
+            "tooLarge": 0,
+            "tokens": 4115
+          },
+          "96": {
+            "hits": 88,
+            "extra": 42,
+            "exact": 52,
+            "complete": 63,
+            "abstain": 7,
+            "bytes": 25061,
+            "tooLarge": 0,
+            "tokens": 6472
+          },
+          "128": {
+            "hits": 98,
+            "extra": 63,
+            "exact": 53,
+            "complete": 73,
+            "abstain": 7,
+            "bytes": 28251,
+            "tooLarge": 0,
+            "tokens": 7297
+          },
+          "160": {
+            "hits": 98,
+            "extra": 74,
+            "exact": 52,
+            "complete": 73,
+            "abstain": 7,
+            "bytes": 29334,
+            "tooLarge": 0,
+            "tokens": 7575
+          }
+        },
+        "coverage": {
+          "64": {
+            "hits": 32,
+            "extra": 12,
+            "exact": 45,
+            "complete": 29,
+            "abstain": 16,
+            "bytes": 15884,
+            "tooLarge": 0,
+            "tokens": 4117
+          },
+          "96": {
+            "hits": 90,
+            "extra": 19,
+            "exact": 72,
+            "complete": 65,
+            "abstain": 10,
+            "bytes": 23000,
+            "tooLarge": 0,
+            "tokens": 5930
+          },
+          "128": {
+            "hits": 100,
+            "extra": 23,
+            "exact": 78,
+            "complete": 75,
+            "abstain": 10,
+            "bytes": 24454,
+            "tooLarge": 0,
+            "tokens": 6309
+          },
+          "160": {
+            "hits": 100,
+            "extra": 23,
+            "exact": 78,
+            "complete": 75,
+            "abstain": 10,
+            "bytes": 24454,
+            "tooLarge": 0,
+            "tokens": 6309
+          }
+        }
+      }
+    },
+    "holdout": {
+      "strings": 589,
+      "out": {
+        "bm25": {
+          "64": {
+            "hits": 25,
+            "extra": 25,
+            "exact": 29,
+            "complete": 22,
+            "abstain": 7,
+            "bytes": 18449,
+            "tooLarge": 0,
+            "tokens": 4477
+          },
+          "96": {
+            "hits": 95,
+            "extra": 76,
+            "exact": 37,
+            "complete": 70,
+            "abstain": 1,
+            "bytes": 29867,
+            "tooLarge": 0,
+            "tokens": 7409
+          },
+          "128": {
+            "hits": 100,
+            "extra": 105,
+            "exact": 31,
+            "complete": 75,
+            "abstain": 1,
+            "bytes": 32810,
+            "tooLarge": 0,
+            "tokens": 8186
+          },
+          "160": {
+            "hits": 100,
+            "extra": 117,
+            "exact": 31,
+            "complete": 75,
+            "abstain": 1,
+            "bytes": 33884,
+            "tooLarge": 0,
+            "tokens": 8454
+          }
+        },
+        "coverage": {
+          "64": {
+            "hits": 25,
+            "extra": 14,
+            "exact": 33,
+            "complete": 22,
+            "abstain": 11,
+            "bytes": 17354,
+            "tooLarge": 0,
+            "tokens": 4211
+          },
+          "96": {
+            "hits": 94,
+            "extra": 34,
+            "exact": 66,
+            "complete": 69,
+            "abstain": 3,
+            "bytes": 26066,
+            "tooLarge": 0,
+            "tokens": 6446
+          },
+          "128": {
+            "hits": 98,
+            "extra": 35,
+            "exact": 68,
+            "complete": 73,
+            "abstain": 3,
+            "bytes": 26510,
+            "tooLarge": 0,
+            "tokens": 6572
+          },
+          "160": {
+            "hits": 98,
+            "extra": 35,
+            "exact": 68,
+            "complete": 73,
+            "abstain": 3,
+            "bytes": 26510,
+            "tooLarge": 0,
+            "tokens": 6572
+          }
+        }
+      }
+    }
+  }
+}

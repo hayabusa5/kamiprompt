@@ -1,0 +1,259 @@
+{
+  "methods": {
+    "first": {
+      "all": {
+        "ok": 85,
+        "cited": 89,
+        "literal": 87,
+        "documents": 164,
+        "failures": 0,
+        "citationsMissing": 10,
+        "invalid": 1
+      },
+      "single": {
+        "ok": 19,
+        "cited": 20,
+        "literal": 20,
+        "documents": 20,
+        "failures": 0,
+        "citationsMissing": 0,
+        "invalid": 0
+      },
+      "pair": {
+        "ok": 36,
+        "cited": 37,
+        "literal": 37,
+        "documents": 63,
+        "failures": 0,
+        "citationsMissing": 3,
+        "invalid": 0
+      },
+      "triple": {
+        "ok": 30,
+        "cited": 32,
+        "literal": 30,
+        "documents": 81,
+        "failures": 0,
+        "citationsMissing": 7,
+        "invalid": 1
+      },
+      "cost": {
+        "calls": 100,
+        "bytes": 39167,
+        "bare": 10160,
+        "input": 40360,
+        "output": 4262,
+        "cached": 0,
+        "ms": 89922
+      }
+    },
+    "fewest": {
+      "all": {
+        "ok": 90,
+        "cited": 94,
+        "literal": 92,
+        "documents": 120,
+        "failures": 0,
+        "citationsMissing": 5,
+        "invalid": 1
+      },
+      "single": {
+        "ok": 19,
+        "cited": 20,
+        "literal": 20,
+        "documents": 20,
+        "failures": 0,
+        "citationsMissing": 0,
+        "invalid": 0
+      },
+      "pair": {
+        "ok": 39,
+        "cited": 40,
+        "literal": 40,
+        "documents": 40,
+        "failures": 0,
+        "citationsMissing": 0,
+        "invalid": 0
+      },
+      "triple": {
+        "ok": 32,
+        "cited": 34,
+        "literal": 32,
+        "documents": 60,
+        "failures": 0,
+        "citationsMissing": 5,
+        "invalid": 1
+      },
+      "cost": {
+        "calls": 100,
+        "bytes": 35322,
+        "bare": 9067,
+        "input": 39267,
+        "output": 4144,
+        "cached": 0,
+        "ms": 88192
+      }
+    },
+    "bytes": {
+      "all": {
+        "ok": 92,
+        "cited": 95,
+        "literal": 94,
+        "documents": 150,
+        "failures": 0,
+        "citationsMissing": 5,
+        "invalid": 0
+      },
+      "single": {
+        "ok": 19,
+        "cited": 20,
+        "literal": 20,
+        "documents": 20,
+        "failures": 0,
+        "citationsMissing": 0,
+        "invalid": 0
+      },
+      "pair": {
+        "ok": 39,
+        "cited": 40,
+        "literal": 40,
+        "documents": 60,
+        "failures": 0,
+        "citationsMissing": 0,
+        "invalid": 0
+      },
+      "triple": {
+        "ok": 34,
+        "cited": 35,
+        "literal": 34,
+        "documents": 70,
+        "failures": 0,
+        "citationsMissing": 5,
+        "invalid": 0
+      },
+      "cost": {
+        "calls": 100,
+        "bytes": 30120,
+        "bare": 8101,
+        "input": 38301,
+        "output": 4126,
+        "cached": 0,
+        "ms": 87132
+      }
+    },
+    "tokens": {
+      "all": {
+        "ok": 92,
+        "cited": 95,
+        "literal": 94,
+        "documents": 143,
+        "failures": 0,
+        "citationsMissing": 5,
+        "invalid": 0
+      },
+      "single": {
+        "ok": 19,
+        "cited": 20,
+        "literal": 20,
+        "documents": 20,
+        "failures": 0,
+        "citationsMissing": 0,
+        "invalid": 0
+      },
+      "pair": {
+        "ok": 39,
+        "cited": 40,
+        "literal": 40,
+        "documents": 53,
+        "failures": 0,
+        "citationsMissing": 0,
+        "invalid": 0
+      },
+      "triple": {
+        "ok": 34,
+        "cited": 35,
+        "literal": 34,
+        "documents": 70,
+        "failures": 0,
+        "citationsMissing": 5,
+        "invalid": 0
+      },
+      "cost": {
+        "calls": 100,
+        "bytes": 30299,
+        "bare": 8092,
+        "input": 38292,
+        "output": 4112,
+        "cached": 0,
+        "ms": 86760
+      }
+    }
+  },
+  "paired": [
+    {
+      "a": "first",
+      "b": "bytes",
+      "wins": 9,
+      "losses": 2,
+      "difference": 7,
+      "interval": [
+        -1,
+        16
+      ],
+      "samePrompt": 20,
+      "samePromptDifferentOutcome": 0,
+      "smallerBytes": 80,
+      "fewerTokens": 77,
+      "moreTokens": 3
+    },
+    {
+      "a": "fewest",
+      "b": "bytes",
+      "wins": 6,
+      "losses": 4,
+      "difference": 2,
+      "interval": [
+        -4,
+        8
+      ],
+      "samePrompt": 35,
+      "samePromptDifferentOutcome": 0,
+      "smallerBytes": 65,
+      "fewerTokens": 58,
+      "moreTokens": 5
+    },
+    {
+      "a": "bytes",
+      "b": "tokens",
+      "wins": 0,
+      "losses": 0,
+      "difference": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "samePrompt": 93,
+      "samePromptDifferentOutcome": 0,
+      "smallerBytes": 0,
+      "fewerTokens": 5,
+      "moreTokens": 0
+    }
+  ],
+  "readers": {
+    "distinct": 149,
+    "disputed": 1,
+    "sheet": "0a3da6071a1999e4f212671fd5b58b75edd8df2bbd32901be697dda4aabe844a",
+    "reject": {
+      "first": 85,
+      "fewest": 90,
+      "bytes": 92,
+      "tokens": 92
+    },
+    "accept": {
+      "first": 86,
+      "fewest": 91,
+      "bytes": 93,
+      "tokens": 93
+    }
+  }
+}
