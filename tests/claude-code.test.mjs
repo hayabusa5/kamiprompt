@@ -88,6 +88,15 @@ test('Claude role and rejection checks survive consent, duplicates and conflicts
   s.notes[1].text=s.notes[0].text;
   write(s);
   assert.equal(good(plan()).references,undefined);
+  // Removing the recipient or changing the topic changes the scope of
+  // rejection. Turning off sharing alone leaves that scope intact.
+  for (const change of [{recipients:['write']},{topic:'別件'},
+      {scope:'work',work:'different',version:1},{source:'model'}]) {
+    const other=structuredClone(s);
+    Object.assign(other.notes[1],change);
+    write(other);
+    assert.deepEqual(good(plan()).references.map(n=>n.id),[1]);
+  }
   const c=example();
   c.notes[0].factKey='受付';
   c.notes[2].factKey='受付';
