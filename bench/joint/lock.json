@@ -1,0 +1,14 @@
+{
+  "stream": "1963f52421f3452c582e67bf960fe953a2e5eee0fbd62307724ef88552f0abd8",
+  "files": {
+    "Choose.swift": "d5a2fe0306d964d4079c1c035141a1d7213290527bd42a6aa78a43ee4a5caf9c",
+    "plan.mjs": "d12610875cd3abe3a5e2b2d0e63b7c743f082fb7b4614916dc5b17d26fdfbe37",
+    "protocol.md": "a9713dd1e7f34f7497b294dfd7e8bdb1d3217e51abd5780c1707e34eb73b9656",
+    "../context100/input.jsonl": "24858a775dc7af9607fc625910c3f806804bee698af2a3888f26d4a69e5df9ac",
+    "../context100/gold.jsonl": "0faa62f6b11a47eed8994db7a1394a0ffa23370278eb1686321fe780efad59dc",
+    "../context60/input.jsonl": "fdfd86cd775dc08476d11259422bab6a3aced8af9d1df6fc2c8fd9f392348be6",
+    "../context60/gold.jsonl": "f66105ee4ac33da6198f57d1374a9a83fbe971c695f7cdd7ec0391f70a1644b3",
+    "../validation100/input.jsonl": "f755859ca9ec077d79bec35f6332a7a9d6b9855410dca41764be5b26ec007614",
+    "../validation100/gold.jsonl": "20e55ec14a7637ad084986c2710dd68d8d5e1c20ed81d196c55e827eba76dbdf"
+  }
+}

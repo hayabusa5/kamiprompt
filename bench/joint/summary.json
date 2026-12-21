@@ -1,0 +1,256 @@
+{
+  "context100": {
+    "singleCalls": {
+      "correct": 91,
+      "need": 60,
+      "found": 60,
+      "extra": 9,
+      "errors": 0,
+      "calls": 180,
+      "input": 49783,
+      "output": 1980,
+      "ms": 64423.01
+    },
+    "joint": {
+      "correct": 91,
+      "need": 60,
+      "found": 59,
+      "extra": 7,
+      "errors": 2,
+      "calls": 100,
+      "input": 26063,
+      "output": 1210,
+      "ms": 37192.32
+    },
+    "reverse": {
+      "correct": 91,
+      "need": 60,
+      "found": 60,
+      "extra": 9,
+      "errors": 0,
+      "calls": 100,
+      "input": 26618,
+      "output": 1238,
+      "ms": 35947.4
+    },
+    "changed": [
+      "B19"
+    ],
+    "comparable": 98,
+    "outputChanged": [
+      "B19",
+      "C06",
+      "C19"
+    ],
+    "orderFailures": {
+      "forwardOnly": [
+        "C06",
+        "C19"
+      ],
+      "reverseOnly": [],
+      "both": []
+    }
+  },
+  "context60": {
+    "singleCalls": {
+      "correct": 53,
+      "need": 60,
+      "found": 56,
+      "extra": 3,
+      "errors": 0,
+      "calls": 180,
+      "input": 49873,
+      "output": 1980,
+      "ms": 62910.71
+    },
+    "joint": {
+      "correct": 44,
+      "need": 60,
+      "found": 51,
+      "extra": 7,
+      "errors": 0,
+      "calls": 60,
+      "input": 17371,
+      "output": 812,
+      "ms": 22410.03
+    },
+    "reverse": {
+      "correct": 46,
+      "need": 60,
+      "found": 52,
+      "extra": 6,
+      "errors": 0,
+      "calls": 60,
+      "input": 17371,
+      "output": 816,
+      "ms": 22556.62
+    },
+    "changed": [
+      "E07",
+      "E11",
+      "E13",
+      "F03",
+      "F12",
+      "F13",
+      "F15",
+      "F18",
+      "F20",
+      "G10",
+      "G13",
+      "G16",
+      "G17",
+      "G18",
+      "G20"
+    ],
+    "comparable": 60,
+    "outputChanged": [
+      "E07",
+      "E11",
+      "E13",
+      "F03",
+      "F12",
+      "F13",
+      "F15",
+      "F18",
+      "F20",
+      "G10",
+      "G13",
+      "G16",
+      "G17",
+      "G18",
+      "G20"
+    ],
+    "orderFailures": {
+      "forwardOnly": [],
+      "reverseOnly": [],
+      "both": []
+    }
+  },
+  "validation100": {
+    "singleCalls": {
+      "correct": 76,
+      "need": 100,
+      "found": 94,
+      "extra": 26,
+      "errors": 1,
+      "calls": 595,
+      "input": 163950,
+      "output": 6534,
+      "ms": 207337.18
+    },
+    "joint": {
+      "correct": 71,
+      "need": 100,
+      "found": 82,
+      "extra": 11,
+      "errors": 7,
+      "calls": 100,
+      "input": 32171,
+      "output": 1267,
+      "ms": 39076.19
+    },
+    "reverse": {
+      "correct": 69,
+      "need": 100,
+      "found": 80,
+      "extra": 12,
+      "errors": 8,
+      "calls": 100,
+      "input": 31825,
+      "output": 1250,
+      "ms": 39100.67
+    },
+    "changed": [
+      "I3a",
+      "L2a",
+      "K5a",
+      "L3a",
+      "K4b",
+      "L5a",
+      "L5b",
+      "I1a",
+      "J4b",
+      "L4b",
+      "L5d",
+      "H4a",
+      "L3b",
+      "H2b",
+      "I5b",
+      "I1b",
+      "J5c",
+      "K3c",
+      "I5c",
+      "J2c",
+      "L1b",
+      "J5d",
+      "I2a",
+      "K5d",
+      "J1c",
+      "I2b",
+      "J2d",
+      "I2d",
+      "L1d",
+      "L3d",
+      "H1c",
+      "H1d"
+    ],
+    "comparable": 90,
+    "outputChanged": [
+      "I3a",
+      "L2a",
+      "K5a",
+      "I4a",
+      "L3a",
+      "K4b",
+      "H5a",
+      "H5b",
+      "L5a",
+      "L5b",
+      "I1a",
+      "J4b",
+      "H3c",
+      "L4b",
+      "L5d",
+      "H4a",
+      "H3d",
+      "L3b",
+      "H2b",
+      "I5b",
+      "I1b",
+      "J5c",
+      "K3c",
+      "I5c",
+      "J2c",
+      "L1b",
+      "J5d",
+      "I2a",
+      "K5d",
+      "J1c",
+      "I2b",
+      "J2d",
+      "I2d",
+      "L1d",
+      "L3d",
+      "H1c",
+      "H1d"
+    ],
+    "orderFailures": {
+      "forwardOnly": [
+        "H3c",
+        "H3d"
+      ],
+      "reverseOnly": [
+        "I4a",
+        "H5a",
+        "H5b"
+      ],
+      "both": [
+        "H3a",
+        "H3b",
+        "H5c",
+        "I4d",
+        "H5d"
+      ]
+    }
+  }
+}

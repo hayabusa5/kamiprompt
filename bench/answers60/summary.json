@@ -1,0 +1,139 @@
+{
+  "questions": 60,
+  "scenes": 30,
+  "answers": 240,
+  "distinct": 130,
+  "agreement": 129,
+  "methods": {
+    "current": {
+      "support": 48,
+      "content": 49,
+      "joint": 47,
+      "byNeeded": [
+        17,
+        22,
+        8
+      ],
+      "both": 19,
+      "failed": 0,
+      "json": 7028,
+      "input": 25208,
+      "withJudgeInput": 25208,
+      "withJudgeOutput": 1730,
+      "totalMs": 44851.94,
+      "wrong": [
+        "E07",
+        "E11",
+        "E15",
+        "F03",
+        "F04",
+        "F09",
+        "F10",
+        "F13",
+        "F15",
+        "F20",
+        "G10",
+        "G12",
+        "G13"
+      ]
+    },
+    "compact": {
+      "support": 45,
+      "content": 48,
+      "joint": 43,
+      "byNeeded": [
+        17,
+        20,
+        6
+      ],
+      "both": 16,
+      "failed": 0,
+      "json": 5231,
+      "input": 23411,
+      "withJudgeInput": 23411,
+      "withJudgeOutput": 1831,
+      "totalMs": 44568.97,
+      "wrong": [
+        "E07",
+        "E09",
+        "E11",
+        "E15",
+        "E17",
+        "E20",
+        "F03",
+        "F04",
+        "F09",
+        "F10",
+        "F13",
+        "F14",
+        "F20",
+        "G04",
+        "G10",
+        "G12",
+        "G13"
+      ]
+    },
+    "appleAll": {
+      "support": 50,
+      "content": 54,
+      "joint": 50,
+      "byNeeded": [
+        18,
+        24,
+        8
+      ],
+      "both": 20,
+      "failed": 0,
+      "json": 4273,
+      "input": 22453,
+      "withJudgeInput": 72326,
+      "withJudgeOutput": 3652,
+      "totalMs": 105123.22,
+      "wrong": [
+        "E07",
+        "E11",
+        "E15",
+        "F03",
+        "F09",
+        "F13",
+        "F20",
+        "G10",
+        "G13",
+        "G16"
+      ]
+    },
+    "compactAppleAll": {
+      "support": 48,
+      "content": 51,
+      "joint": 46,
+      "byNeeded": [
+        18,
+        23,
+        5
+      ],
+      "both": 16,
+      "failed": 0,
+      "json": 2476,
+      "input": 20656,
+      "withJudgeInput": 70529,
+      "withJudgeOutput": 3779,
+      "totalMs": 105397.12,
+      "wrong": [
+        "E07",
+        "E09",
+        "E11",
+        "E15",
+        "E17",
+        "F03",
+        "F09",
+        "F13",
+        "F18",
+        "F20",
+        "G04",
+        "G10",
+        "G12",
+        "G13"
+      ]
+    }
+  }
+}

@@ -5,5 +5,7 @@ output/
 *.olean
 *.ilean
 *.log
+/build/
+*.tgz
 .env
 .env.*

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "plan.mjs": "78acf3232a04ed1737d11ddf47e9083b878ba858303aafff28dc64187ba628d6",
+    "protocol.md": "dc2f7012949ac1b9cad78440f3d0327201c4c74f564ca7590981ba40882202a3",
+    "../answers60/lock.json": "51709d937982154e2f5cab95175acec480c2752479a17c35e8bc31e8af565953",
+    "../answers60/Respond.swift": "d8e447034a0a6ea7602356e9cf6deb3a36915a3fffccb8462f84530648541fe8",
+    "../answers60/ratings.jsonl": "0548b018acf785f416a26333cb68d116b0cf92d051d26b9ca162182aff3ffcb4"
+  },
+  "stream": "2ffec32f33e0c23f7c1365c8807a4b117e825e045132374c1032fe9134d16184"
+}

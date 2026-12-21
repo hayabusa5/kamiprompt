@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,">
+<title>図書室の案内で試す ｜ KamiPrompt 0.2</title>
+<style>/* style */</style>
+</head>
+<body>
+<main>
+  <header><b>KamiPrompt <span>／ 0.2</span></b><span class="offline">端末内の見本</span></header>
+  <h1>どのメモを、AIに渡すか</h1>
+  <p class="lead">図書室への質問を変えると、選ばれるメモが入れ替わります。この画面で使うのは文字検索だけです。入力を外部に送信せず、AIの回答も生成しません。</p>
+  <div class="layout">
+    <section class="left">
+      <h2 class="eyebrow"><span>01</span> 依頼を変える</h2>
+      <label for="request" class="sr">図書室への依頼</label>
+      <textarea autocomplete="off" id="request" rows="2" maxlength="500" spellcheck="false"></textarea>
+      <div class="presets" aria-label="質問の例">
+        <button type="button" data-question="開館時間と休館日を教えて">時間と休み</button>
+        <button type="button" data-question="返却箱の場所">返却場所</button>
+        <button type="button" data-question="資料の複写料金">複写の料金</button>
+        <button type="button" data-question="雨具の貸し出しはあるか">雨具の貸し出し</button>
+      </div>
+      <div class="settings">
+        <label>担当<select id="role"><option value="guide">来館者への案内</option><option value="staff">職員の作業</option></select></label>
+        <label>探し方<select id="search"><option value="rank">文字検索で上位4件</option><option value="all">登録順</option></select></label>
+      </div>
+      <div class="budget">
+        <label for="bytes">参考メモの上限</label>
+        <output id="amount" for="bytes"></output>
+        <input id="bytes" type="range" min="0" max="1024" step="16" value="384">
+      </div>
+      <p class="hint">上限をゼロにしても、必須条件と採用済みの方針は残ります。容量には番号や記号も含みます。</p>
+    </section>
+    <section class="right">
+      <h2 class="eyebrow"><span>02</span> AIに渡す内容</h2>
+      <p class="goal" id="goal"></p>
+      <div class="fixed" id="fixed"></div>
+      <div class="meter-label" aria-live="polite"><b id="count"></b><span id="size"></span></div>
+      <div class="track"><i id="meter"></i></div>
+      <div id="used"></div>
+      <p id="alert" hidden></p>
+      <details id="details">
+        <summary>実際の入力を表示</summary>
+        <label class="compact"><input id="compact" type="checkbox"> 重複する依頼や管理項目を省く</label>
+        <pre id="json" tabindex="0"></pre>
+        <div class="copyline"><small id="total"></small><button id="copy" type="button">入力をコピー</button></div>
+        <small role="status" id="message"></small>
+      </details>
+    </section>
+  </div>
+  <section class="reference">
+    <div class="title"><h2 class="eyebrow"><span>03</span> メモごとの採否</h2><button type="button" class="reset" id="reset">最初の状態に戻す</button></div>
+    <p class="hint">「休止」で一時的に使わず、「再開」で元に戻します。「外す」はこの見本から取り除きます。追加したメモは両担当で使えます。再読み込みで編集内容は消えます。</p>
+    <div class="new"><label class="sr" for="new">参考メモを追加</label><input type="text" maxlength="500" id="new" placeholder="例　傘の貸し出しは受付で行います。" autocomplete="off"><button id="add" type="button">メモを追加</button></div>
+    <p id="change" role="status"></p>
+    <div id="all"></div>
+  </section>
+  <footer>架空の資料を使う見本です。文字が一致しても目的が違うことがあります。Appleの関連性判定はこのページでは使いません。</footer>
+</main>
+<script>/* script */</script>
+</body>
+</html>

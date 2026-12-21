@@ -1,0 +1,835 @@
+{
+  "questions": 100,
+  "required": 60,
+  "empty": 40,
+  "judging": {
+    "calls": 180,
+    "failures": 0,
+    "input": 49783,
+    "cached": 0,
+    "output": 1980,
+    "timeMs": {
+      "total": 64423,
+      "p50": 681.43,
+      "p95": 743.12
+    },
+    "ambiguous": 8,
+    "changedVotes": 0,
+    "reverseFailures": 0
+  },
+  "selection": {
+    "none": {
+      "exact": 40,
+      "hit": 0,
+      "skip": 40,
+      "missing": 60,
+      "extra": 0,
+      "contaminated": 0,
+      "rejected": 0,
+      "stable": 100,
+      "tokens": 4616,
+      "byDomain": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "byGroup": [
+        0,
+        0,
+        20,
+        8,
+        12
+      ]
+    },
+    "current": {
+      "exact": 4,
+      "hit": 60,
+      "skip": 0,
+      "missing": 0,
+      "extra": 128,
+      "contaminated": 96,
+      "rejected": 8,
+      "stable": 100,
+      "tokens": 9197,
+      "byDomain": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "byGroup": [
+        0,
+        0,
+        0,
+        0,
+        4
+      ]
+    },
+    "first": {
+      "exact": 32,
+      "hit": 32,
+      "skip": 0,
+      "missing": 28,
+      "extra": 68,
+      "contaminated": 68,
+      "rejected": 4,
+      "stable": 12,
+      "tokens": 7175,
+      "byDomain": [
+        9,
+        7,
+        9,
+        7
+      ],
+      "byGroup": [
+        12,
+        7,
+        0,
+        7,
+        6
+      ]
+    },
+    "filtered": {
+      "exact": 8,
+      "hit": 60,
+      "skip": 0,
+      "missing": 0,
+      "extra": 120,
+      "contaminated": 92,
+      "rejected": 0,
+      "stable": 100,
+      "tokens": 9016,
+      "byDomain": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "byGroup": [
+        0,
+        0,
+        0,
+        0,
+        8
+      ]
+    },
+    "filteredFirst": {
+      "exact": 34,
+      "hit": 34,
+      "skip": 0,
+      "missing": 26,
+      "extra": 66,
+      "contaminated": 66,
+      "rejected": 0,
+      "stable": 20,
+      "tokens": 7177,
+      "byDomain": [
+        9,
+        8,
+        9,
+        8
+      ],
+      "byGroup": [
+        12,
+        7,
+        0,
+        7,
+        8
+      ]
+    },
+    "filteredLexical": {
+      "exact": 64,
+      "hit": 45,
+      "skip": 19,
+      "missing": 15,
+      "extra": 25,
+      "contaminated": 25,
+      "rejected": 0,
+      "stable": 100,
+      "tokens": 6454,
+      "byDomain": [
+        18,
+        19,
+        15,
+        12
+      ],
+      "byGroup": [
+        18,
+        8,
+        15,
+        12,
+        11
+      ]
+    },
+    "apple": {
+      "exact": 91,
+      "hit": 52,
+      "skip": 39,
+      "missing": 8,
+      "extra": 1,
+      "contaminated": 1,
+      "rejected": 0,
+      "stable": 100,
+      "tokens": 6058,
+      "byDomain": [
+        24,
+        22,
+        23,
+        22
+      ],
+      "byGroup": [
+        20,
+        15,
+        20,
+        16,
+        20
+      ]
+    },
+    "appleAll": {
+      "exact": 91,
+      "hit": 60,
+      "skip": 39,
+      "missing": 0,
+      "extra": 9,
+      "contaminated": 9,
+      "rejected": 0,
+      "stable": 100,
+      "tokens": 6445,
+      "byDomain": [
+        24,
+        22,
+        23,
+        22
+      ],
+      "byGroup": [
+        20,
+        15,
+        20,
+        16,
+        20
+      ]
+    }
+  },
+  "answers": {
+    "current": {
+      "support": 93,
+      "content": 90,
+      "joint": 90,
+      "positive": 55,
+      "skip": 35,
+      "failed": 1,
+      "tokens": 9197,
+      "input": 37608,
+      "output": 3023,
+      "withJudgeInput": 37608,
+      "withJudgeOutput": 3023,
+      "timeMs": {
+        "total": 70439.8,
+        "p50": 668.72,
+        "p95": 971.21
+      },
+      "totalMs": {
+        "total": 70439.8,
+        "p50": 668.72,
+        "p95": 971.21
+      },
+      "byDomain": [
+        23,
+        24,
+        21,
+        22
+      ]
+    },
+    "filtered": {
+      "support": 96,
+      "content": 93,
+      "joint": 93,
+      "positive": 55,
+      "skip": 38,
+      "failed": 1,
+      "tokens": 9016,
+      "input": 37427,
+      "output": 2876,
+      "withJudgeInput": 37427,
+      "withJudgeOutput": 2876,
+      "timeMs": {
+        "total": 68367.9,
+        "p50": 663.19,
+        "p95": 935.42
+      },
+      "totalMs": {
+        "total": 68367.9,
+        "p50": 663.19,
+        "p95": 935.42
+      },
+      "byDomain": [
+        24,
+        25,
+        21,
+        23
+      ]
+    },
+    "filteredLexical": {
+      "support": 84,
+      "content": 81,
+      "joint": 81,
+      "positive": 42,
+      "skip": 39,
+      "failed": 0,
+      "tokens": 6454,
+      "input": 35254,
+      "output": 2663,
+      "withJudgeInput": 35254,
+      "withJudgeOutput": 2663,
+      "timeMs": {
+        "total": 62394.7,
+        "p50": 542.67,
+        "p95": 897.31
+      },
+      "totalMs": {
+        "total": 62394.7,
+        "p50": 542.67,
+        "p95": 897.31
+      },
+      "byDomain": [
+        22,
+        22,
+        18,
+        19
+      ]
+    },
+    "apple": {
+      "support": 92,
+      "content": 88,
+      "joint": 88,
+      "positive": 48,
+      "skip": 40,
+      "failed": 0,
+      "tokens": 6058,
+      "input": 34858,
+      "output": 2866,
+      "withJudgeInput": 84641,
+      "withJudgeOutput": 4846,
+      "timeMs": {
+        "total": 65102,
+        "p50": 604.29,
+        "p95": 899.76
+      },
+      "totalMs": {
+        "total": 129525,
+        "p50": 1191.18,
+        "p95": 1652.38
+      },
+      "byDomain": [
+        22,
+        22,
+        23,
+        21
+      ]
+    },
+    "appleAll": {
+      "support": 98,
+      "content": 94,
+      "joint": 94,
+      "positive": 54,
+      "skip": 40,
+      "failed": 1,
+      "tokens": 6445,
+      "input": 34856,
+      "output": 2981,
+      "withJudgeInput": 84639,
+      "withJudgeOutput": 4961,
+      "timeMs": {
+        "total": 67962.6,
+        "p50": 653.23,
+        "p95": 937.28
+      },
+      "totalMs": {
+        "total": 132385.6,
+        "p50": 1284.83,
+        "p95": 1722.71
+      },
+      "byDomain": [
+        23,
+        25,
+        23,
+        23
+      ]
+    },
+    "compact": {
+      "support": 95,
+      "content": 96,
+      "joint": 94,
+      "positive": 57,
+      "skip": 37,
+      "failed": 1,
+      "tokens": 6008,
+      "input": 34451,
+      "output": 2821,
+      "withJudgeInput": 34451,
+      "withJudgeOutput": 2821,
+      "timeMs": {
+        "total": 65867.3,
+        "p50": 654.92,
+        "p95": 900.81
+      },
+      "totalMs": {
+        "total": 65867.3,
+        "p50": 654.92,
+        "p95": 900.81
+      },
+      "byDomain": [
+        25,
+        24,
+        21,
+        24
+      ]
+    },
+    "compactAppleAll": {
+      "support": 97,
+      "content": 94,
+      "joint": 94,
+      "positive": 55,
+      "skip": 39,
+      "failed": 1,
+      "tokens": 3437,
+      "input": 31880,
+      "output": 2886,
+      "withJudgeInput": 81663,
+      "withJudgeOutput": 4866,
+      "timeMs": {
+        "total": 66106.7,
+        "p50": 649.72,
+        "p95": 913.14
+      },
+      "totalMs": {
+        "total": 130529.7,
+        "p50": 1295.6,
+        "p95": 1660.3
+      },
+      "byDomain": [
+        24,
+        24,
+        23,
+        23
+      ]
+    }
+  },
+  "review": {
+    "distinct": 194,
+    "agreement": 189,
+    "corrections": [
+      {
+        "key": "f4348e320c86451c",
+        "affected": [
+          [
+            "A04",
+            "apple"
+          ],
+          [
+            "A04",
+            "filteredLexical"
+          ],
+          [
+            "A04",
+            "appleAll"
+          ]
+        ]
+      }
+    ]
+  },
+  "pairedAnswers": [
+    {
+      "left": "filtered",
+      "right": "current",
+      "wins": [
+        "A25",
+        "B25",
+        "D25"
+      ],
+      "losses": [],
+      "tied": 97,
+      "pairedP": 0.25
+    },
+    {
+      "left": "filteredLexical",
+      "right": "current",
+      "wins": [
+        "A25",
+        "B25",
+        "C25",
+        "D25"
+      ],
+      "losses": [
+        "A04",
+        "A08",
+        "B06",
+        "B08",
+        "B09",
+        "C05",
+        "C06",
+        "C09",
+        "C10",
+        "D06",
+        "D07",
+        "D08",
+        "D09"
+      ],
+      "tied": 83,
+      "pairedP": 0.049041748046875
+    },
+    {
+      "left": "apple",
+      "right": "current",
+      "wins": [
+        "A17",
+        "A25",
+        "B25",
+        "C23",
+        "C25",
+        "D25"
+      ],
+      "losses": [
+        "A04",
+        "A07",
+        "A08",
+        "B06",
+        "B16",
+        "B18",
+        "D07",
+        "D18"
+      ],
+      "tied": 86,
+      "pairedP": 0.79052734375
+    },
+    {
+      "left": "appleAll",
+      "right": "current",
+      "wins": [
+        "A17",
+        "A25",
+        "B25",
+        "C23",
+        "C25",
+        "D25"
+      ],
+      "losses": [
+        "A04",
+        "A08"
+      ],
+      "tied": 92,
+      "pairedP": 0.2890625
+    },
+    {
+      "left": "compact",
+      "right": "current",
+      "wins": [
+        "A17",
+        "A25",
+        "B25",
+        "D16",
+        "D25"
+      ],
+      "losses": [
+        "B19"
+      ],
+      "tied": 94,
+      "pairedP": 0.21875
+    },
+    {
+      "left": "compactAppleAll",
+      "right": "current",
+      "wins": [
+        "A25",
+        "B25",
+        "C23",
+        "C25",
+        "D16",
+        "D25"
+      ],
+      "losses": [
+        "B14",
+        "D03"
+      ],
+      "tied": 92,
+      "pairedP": 0.2890625
+    }
+  ],
+  "pairedSelections": [
+    {
+      "left": "apple",
+      "right": "current",
+      "wins": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20",
+        "A22",
+        "A23",
+        "A24",
+        "A25",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B17",
+        "B19",
+        "B20",
+        "B22",
+        "B23",
+        "B24",
+        "B25",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D19",
+        "D22",
+        "D23",
+        "D24",
+        "D25"
+      ],
+      "losses": [],
+      "tied": 13,
+      "pairedP": 1.2924697071141057e-26
+    },
+    {
+      "left": "filtered",
+      "right": "current",
+      "wins": [
+        "A22",
+        "B22",
+        "C22",
+        "D22"
+      ],
+      "losses": [],
+      "tied": 96,
+      "pairedP": 0.125
+    },
+    {
+      "left": "filteredLexical",
+      "right": "current",
+      "wins": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A13",
+        "A14",
+        "A16",
+        "A18",
+        "A22",
+        "A23",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B07",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "B22",
+        "B23",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C22",
+        "C25",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D10",
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D22"
+      ],
+      "losses": [],
+      "tied": 40,
+      "pairedP": 1.734723475976807e-18
+    },
+    {
+      "left": "appleAll",
+      "right": "current",
+      "wins": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20",
+        "A22",
+        "A23",
+        "A24",
+        "A25",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B17",
+        "B19",
+        "B20",
+        "B22",
+        "B23",
+        "B24",
+        "B25",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D19",
+        "D22",
+        "D23",
+        "D24",
+        "D25"
+      ],
+      "losses": [],
+      "tied": 13,
+      "pairedP": 1.2924697071141057e-26
+    }
+  ]
+}

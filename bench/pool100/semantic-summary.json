@@ -1,0 +1,29 @@
+{
+  "dimension": 512,
+  "revision": 1,
+  "limits": [
+    1,
+    4,
+    8
+  ],
+  "metrics": {
+    "mean": [
+      23,
+      36,
+      42
+    ],
+    "tokens": [
+      31,
+      41,
+      45
+    ],
+    "combined": [
+      28,
+      39,
+      44
+    ]
+  },
+  "loadMs": 323.627458,
+  "memoMs": 1549.932334,
+  "lookupMs": 971.950791
+}
