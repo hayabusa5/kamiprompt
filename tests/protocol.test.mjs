@@ -171,6 +171,39 @@ test('repeating a decision keeps the revision and the outstanding request', () =
   assert.equal(kp.decide(s, 'clear', 4).version, s.version + 1);
 });
 
+test('repeated decisions preserve order, replies and tickets for multiple choices and mixed ids', () => {
+  const choices = [0, '0', 2, 3, 4].map(id => ({id, key: id, value: String(id)}));
+  let s = state({required: [], choices, adopted: [0, 2], rejected: ['0', 3]});
+  const answered = kp.request(s, 'predict');
+  s = kp.receive(answered.state, answered.ticket, 'ready');
+  const pending = kp.request(s, 'explore');
+  s = pending.state;
+  for (const [action, id] of [['adopt', 0], ['adopt', 2], ['reject', '0'], ['clear', 4]]) {
+    const same = kp.decide(s, action, id);
+    assert.equal(same, s);
+    assert.deepEqual(same.adopted, [0, 2]);
+    assert.deepEqual(same.rejected, ['0', 3]);
+    assert.equal(same.replies.predict, 'ready');
+    assert.equal(same.pending.explore, pending.ticket);
+  }
+  const changed = kp.decide(s, 'reject', 0);
+  assert.deepEqual(changed.adopted, [2]);
+  assert.deepEqual(changed.rejected, ['0', 3, 0]);
+  assert.equal(changed.version, s.version + 1);
+  assert.deepEqual(changed.pending, {});
+  assert.deepEqual(changed.replies, {});
+  assert.equal(kp.receive(changed, pending.ticket, 'late'), changed);
+  assert.deepEqual(kp.decide(s, 'adopt', '0').adopted, [0, 2, '0']);
+});
+
+test('an unchanged decision needs no new counter value', () => {
+  const s = state({version: Number.MAX_SAFE_INTEGER, adopted: [3], rejected: [4]});
+  assert.equal(kp.decide(s, 'adopt', 3), s);
+  assert.equal(kp.decide(s, 'reject', 4), s);
+  assert.equal(kp.decide(s, 'clear', 5), s);
+  assert.throws(() => kp.decide(s, 'adopt', 4), RangeError);
+});
+
 test('library reference is accepted only with explicit library scope', () => {
   const notes = [
     note('library', {scope: 'library', work: null, version: null, topic: '検査'}),

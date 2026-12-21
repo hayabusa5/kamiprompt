@@ -45,7 +45,8 @@ test('the packaged synchronous API and the Node library emit the same context in
 test('example illustrates an actual lexical mismatch, and preserves the required and adopted fields at zero budget',()=>{
   const d=packContext(brief,'guide',{searchLimit:4});
   assert.deepEqual(d.packet.references.map(n=>n.id),[4,6]);
-  assert.deepEqual(d.audit.slice(-4).map(x=>x.reason),['rejected','recipient','expired','scope']);
+  assert.deepEqual(d.audit.slice(-5).map(x=>x.reason),['rejected','recipient','expired','scope','revision']);
+  assert(!d.prompt.includes('水曜日'));
   const q=packContext({...brief,input:'雨具の貸し出しはあるか'},'guide',{searchLimit:4});
   assert.deepEqual(q.packet.references.map(n=>n.id),[1]);
   const none=packContext(brief,'guide',{maxBytes:0});

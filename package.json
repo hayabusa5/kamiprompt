@@ -1,6 +1,6 @@
 {
   "name": "kamiprompt",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Local context selection for AI applications with required decisions, reference budgets and an optional on-device judge.",
   "private": true,
   "type": "commonjs",

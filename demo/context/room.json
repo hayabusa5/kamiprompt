@@ -20,6 +20,7 @@
     {"text": "開館時間は午前10時から午後4時までです。", "decisionId": "past"},
     {"text": "開館前に返却箱の中身を確認します。", "recipients": ["staff"]},
     {"text": "臨時の休館日は今月の15日です。", "expired": true},
-    {"text": "開館日は南館の展示室も使えます。", "scope": "work", "work": "other", "version": 2}
+    {"text": "開館日は南館の展示室も使えます。", "scope": "work", "work": "other", "version": 2},
+    {"text": "水曜日は午後5時に閉館します。", "scope": "work", "work": "reading-room", "version": 1}
   ]
 }
